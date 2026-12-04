@@ -1,0 +1,97 @@
+### Roamly API — manual test requests
+### Use with the VS Code "REST Client" extension (click "Send Request" above each block).
+### Screenshots of these responses make good API evidence for the report.
+
+@base = http://localhost:4000/api
+# Paste the token from the login response here:
+@token = PASTE_TOKEN_HERE
+# Paste a trip id here after creating one:
+@tripId = PASTE_TRIP_ID_HERE
+
+### Health check
+GET http://localhost:4000/health
+
+### Register
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "name": "Dhilshan", "email": "dhilshan@example.com", "password": "password123" }
+
+### Login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "dhilshan@example.com", "password": "password123" }
+
+### Current user
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Create trip
+POST {{base}}/trips
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Ella Escape", "destination": "Ella", "start_date": "2026-12-20", "end_date": "2026-12-23", "budget": 50000, "currency": "LKR" }
+
+### List / search trips
+GET {{base}}/trips?q=ella
+Authorization: Bearer {{token}}
+
+### Update trip (send the version you last saw)
+PUT {{base}}/trips/{{tripId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "budget": 60000, "version": 1 }
+
+### Trip dashboard summary
+GET {{base}}/trips/{{tripId}}/summary
+Authorization: Bearer {{token}}
+
+### Add a stop
+POST {{base}}/trips/{{tripId}}/stops
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "day_no": 1, "title": "Nine Arch Bridge", "location": "Ella", "start_time": "09:30", "lat": 6.8768, "lng": 81.0608 }
+
+### List stops
+GET {{base}}/trips/{{tripId}}/stops
+Authorization: Bearer {{token}}
+
+### Add an expense
+POST {{base}}/trips/{{tripId}}/expenses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "amount": 2500, "category": "food", "paid_on": "2026-12-20", "note": "Lunch at Cafe Chill" }
+
+### Add a journal entry
+POST {{base}}/trips/{{tripId}}/journal
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "text": "Misty morning at the bridge, caught the blue train passing.", "mood": "amazing" }
+
+### Add a packing item
+POST {{base}}/trips/{{tripId}}/packing
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Rain jacket", "category": "clothes" }
+
+### Delete trip (soft delete, cascades to children)
+DELETE {{base}}/trips/{{tripId}}
+Authorization: Bearer {{token}}
+
+### Pull changes for sync (omit since for a full sync)
+GET {{base}}/sync/changes?since=2026-01-01T00:00:00Z
+Authorization: Bearer {{token}}
+
+### Validation error example (for the report)
+POST {{base}}/trips/{{tripId}}/expenses
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "amount": -5, "category": "pizza", "paid_on": "yesterday" }
