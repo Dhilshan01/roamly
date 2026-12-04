@@ -24,7 +24,7 @@ Check it's up: `GET http://localhost:4000/health`. `requests.http` has a ready-m
 
 1. Push this repo to GitHub.
 2. On Render, create a **PostgreSQL** database and copy its *Internal Database URL*.
-3. Create a **Web Service** from the repo:
+3. Create a **Web Service** from the repo (set **Root Directory** to `backend`):
    - Build command: `npm install`
    - Start command: `npm run migrate && npm start`
    - Environment variables: `DATABASE_URL`, `DB_SSL=true`, `JWT_SECRET`, `NODE_ENV=production`

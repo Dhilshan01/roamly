@@ -1,0 +1,3 @@
+# OS files (each project has its own .gitignore for everything else)
+.DS_Store
+Thumbs.db
