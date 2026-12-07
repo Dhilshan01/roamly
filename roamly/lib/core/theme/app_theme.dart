@@ -1,11 +1,6 @@
-// The app's visual theme (colours, app bar style, text field style).
-// Light and dark themes are built by the same method so they always match.
-
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
-  // Lagoon teal: the single "seed" colour. Material 3 generates the whole
-  // palette (primary, secondary, surface, ...) from it.
   static const _seed = Color(0xFF0E7C86);
 
   static ThemeData get light => _build(Brightness.light);
