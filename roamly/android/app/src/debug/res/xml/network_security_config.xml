@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DEBUG builds only (this file overrides the one in src/main):
+  allow plain HTTP to any host, so a real phone can reach the API on your
+  laptop's LAN IP (e.g. http://192.168.1.20:4000/api) during development.
+  Release builds use src/main/res/xml/network_security_config.xml instead.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

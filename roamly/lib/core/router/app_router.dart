@@ -1,13 +1,18 @@
 // All of the app's routes (URLs) are defined in this one file.
 //
-// The router is exposed as a Riverpod provider rather than a global variable.
-// In lesson 2 this provider will watch the auth state and add a `redirect`
-// that sends logged-out users to /login.
+// Route guard: the router listens to the auth state and redirects:
+//   - still reading the saved session -> /splash
+//   - logged out                      -> /login (or /register)
+//   - logged in                       -> away from the auth screens, to /home
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../features/auth/auth_notifier.dart';
 import '../../features/auth/login_screen.dart';
+import '../../features/auth/register_screen.dart';
+import '../../features/auth/splash_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/trips/trip_detail_screen.dart';
@@ -15,13 +20,50 @@ import '../../features/trips/trips_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
+  // The router must NOT be rebuilt when the user logs in/out (that would
+  // reset navigation), so instead of ref.watch we copy the auth state into
+  // a ValueNotifier. go_router re-runs `redirect` whenever it changes.
+  final authState = ValueNotifier<AsyncValue<AuthState>>(const AsyncLoading());
+  ref.listen(
+    authProvider,
+    (_, next) => authState.value = next,
+    fireImmediately: true,
+  );
+  ref.onDispose(authState.dispose);
+
   return GoRouter(
-    initialLocation: '/home',
+    initialLocation: '/splash',
+    refreshListenable: authState,
+    redirect: (context, state) {
+      final auth = authState.value;
+      final location = state.matchedLocation;
+      final onAuthScreen = location == '/login' || location == '/register';
+
+      // 1. Still loading the saved session: wait on the splash screen.
+      if (auth.isLoading && !auth.hasValue) {
+        return location == '/splash' ? null : '/splash';
+      }
+
+      final loggedIn = auth.value?.isLoggedIn ?? false;
+
+      // 2. Logged out: only the login/register screens are allowed.
+      if (!loggedIn) return onAuthScreen ? null : '/login';
+
+      // 3. Logged in: leave the splash/auth screens.
+      if (onAuthScreen || location == '/splash') return '/home';
+
+      return null; // no redirect
+    },
     routes: [
-      // Top-level route: shown full screen, WITHOUT the bottom navigation bar.
+      // Top-level routes: shown full screen, WITHOUT the bottom navigation bar.
       GoRoute(
-        path: '/login',
-        builder: (context, state) => const LoginScreen(),
+        path: '/splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/register',
+        builder: (context, state) => const RegisterScreen(),
       ),
 
       // StatefulShellRoute wraps its branches in a shared "shell" (AppShell,
