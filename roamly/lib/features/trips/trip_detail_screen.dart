@@ -13,6 +13,7 @@ import '../../shared/widgets/async_value_view.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/record_sync_icon.dart';
+import '../itinerary/itinerary_tab.dart';
 import 'trip_providers.dart';
 
 class TripDetailScreen extends ConsumerWidget {
@@ -82,13 +83,13 @@ class TripDetailScreen extends ConsumerWidget {
                     Tab(icon: Icon(Icons.checklist), text: 'Packing'),
                   ],
                 ),
-                const Expanded(
+                Expanded(
                   child: TabBarView(
                     children: [
-                      _ComingSoon('Itinerary'),
-                      _ComingSoon('Expenses'),
-                      _ComingSoon('Journal'),
-                      _ComingSoon('Packing'),
+                      ItineraryTab(trip: trip),
+                      const _ComingSoon('Expenses'),
+                      const _ComingSoon('Journal'),
+                      const _ComingSoon('Packing'),
                     ],
                   ),
                 ),

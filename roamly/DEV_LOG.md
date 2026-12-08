@@ -166,3 +166,23 @@ Newest phase at the bottom.
 - *Date pickers left the keyboard open* on the previous text field; the pickers now unfocus first.
 - *RefreshIndicator* needs a scrollable child even when the list is empty, so the empty state sits in an
   always-scrollable ListView.
+
+## Phase 6: Itinerary tab, ItineraryTimeline, stop form
+
+**Decisions**
+- **Itinerary rules in pure Dart** (`domain/itinerary.dart`): the date of each day, grouping into
+  Day 1…N (empty days included so each gets an "Add stop" button), and the NOW/NEXT highlight. They are
+  unit-tested (`test/domain/itinerary_test.dart`) without any widgets.
+- **Highlight rule**: NOW = the latest timed stop that has already started today; otherwise NEXT = the first
+  stop that hasn't started. A stop without a time counts as the start of its day.
+- **`ItineraryTimeline` is generic**: it takes `TimelineItem(time, child, highlighted)`, so it knows
+  nothing about stops and could show any timed list. The dot and line are drawn by a `CustomPainter`;
+  `IntrinsicHeight` makes each painted column exactly as tall as its card, so the line joins up with
+  no gaps. Stops without a time get a hollow dot.
+- **A shortened trip** keeps stops on days after the new end date visible (shown as "after the trip
+  ends"), and the stop form still offers their day, so no data is hidden.
+
+**Problems and fixes**
+- *Deleting from an edit form left the form open*: the database stream updates as soon as the stop is
+  deleted, the screen swaps the form for "no longer exists", and the form's `mounted` check failed before
+  `pop()`. Fix: get the `GoRouter` and `ScaffoldMessenger` BEFORE the delete and use them afterwards.

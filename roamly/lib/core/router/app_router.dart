@@ -14,6 +14,7 @@ import '../../features/auth/login_screen.dart';
 import '../../features/auth/register_screen.dart';
 import '../../features/auth/splash_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/itinerary/stop_form_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/trips/trip_detail_screen.dart';
 import '../../features/trips/trip_form_screen.dart';
@@ -115,6 +116,26 @@ final routerProvider = Provider<GoRouter>((ref) {
                         parentNavigatorKey: _rootNavigatorKey,
                         builder: (context, state) => TripFormScreen(
                           tripId: state.pathParameters['tripId'],
+                        ),
+                      ),
+                      // Itinerary stops: /trips/:tripId/stops/new?day=2
+                      // and /trips/:tripId/stops/:stopId
+                      GoRoute(
+                        path: 'stops/new',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => StopFormScreen(
+                          tripId: state.pathParameters['tripId']!,
+                          initialDay: int.tryParse(
+                            state.uri.queryParameters['day'] ?? '',
+                          ),
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'stops/:stopId',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => StopFormScreen(
+                          tripId: state.pathParameters['tripId']!,
+                          stopId: state.pathParameters['stopId'],
                         ),
                       ),
                     ],
