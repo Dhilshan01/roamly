@@ -1,17 +1,18 @@
-# roamly
+# Roamly (Flutter app)
 
-A new Flutter project.
+An offline-first trip planner and travel journal. The full README is written in the docs phase.
 
-## Getting Started
+## Release build
 
-This project is a starting point for a Flutter application.
+```bash
+flutter build apk --release --dart-define=API_BASE_URL=https://YOUR-API-HOST/api
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
+- `API_BASE_URL` is read at build time (`lib/core/config/app_config.dart`). Without it the app uses
+  `http://10.0.2.2:4000/api`, which is the computer running the backend, as seen from the Android emulator.
+- **Signing**: the release APK is signed with the **debug keys** (`android/app/build.gradle.kts`). That is
+  fine for coursework and for installing on any phone or emulator, but not for the Play Store, which would
+  need a private upload key.
+- **HTTPS**: release builds only allow plain `http://` to `10.0.2.2`, `localhost` and `127.0.0.1`
+  (`android/app/src/main/res/xml/network_security_config.xml`). A deployed API must use `https://`.

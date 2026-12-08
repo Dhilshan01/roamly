@@ -320,3 +320,16 @@ added the two widget tests.
 **Problems and fixes**
 - My first login test expected "Enter a valid email address"; the validator's message is
   "Enter a valid email". The test now uses the real message.
+
+## Phase 13: Release build
+
+- `flutter build apk --release --dart-define=API_BASE_URL=http://10.0.2.2:4000/api` builds
+  `app-release.apk` (60.5 MB, with all three CPU types; `--split-per-abi` would make ~20 MB APKs instead).
+- **Debug signing on purpose**: `build.gradle.kts` signs the release build with the debug keys, so the APK
+  installs anywhere without a private keystore. The README says so. The template's TODO comment was
+  replaced with this explanation.
+- Things set up in Phase 1 that a release build needs, checked again: the `INTERNET` permission is in the
+  MAIN manifest (the debug one doesn't apply to release builds), and `network_security_config.xml` allows
+  plain HTTP only for the emulator/localhost hosts.
+- **Checked on the emulator**: the release APK installed over the debug one (same keys), opened
+  without logging in again (the session was kept), and synced with the local API.
