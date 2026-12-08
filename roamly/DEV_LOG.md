@@ -301,3 +301,22 @@ turned off, the offline banner appeared and Profile showed "Offline".
 
 **Checked on the emulator**: landscape shows the navigation rail; dark mode checked on the expenses tab
 (category colours and the budget bar stay readable).
+
+## Phase 12: Tests
+
+38 tests, all passing (`flutter test`). Most were written alongside the feature they cover; this phase
+added the two widget tests.
+
+| File | What it proves |
+|---|---|
+| `test/core/validators_test.dart` | Form rules match the backend (required, trimmed lengths, email, numbers, dates, `combine`). |
+| `test/data/outbox_test.dart` | Coalescing rules (create+update, update+update keeps the first base version, create+delete cancel out, …) and that an in-flight entry is never merged into. |
+| `test/data/repositories_test.dart` | A write saves the row as *pending* and its outbox entry in one go; edits are based on the right version. |
+| `test/data/sync_service_test.dart` | SyncService against a mocked API: **success** (POST with our id, row becomes synced), **409** (server copy wins, notice saved), **network error** (change stays queued, status offline). |
+| `test/domain/itinerary_test.dart`, `packing_test.dart`, `dashboard_test.dart` | Pure-Dart rules: days, NOW/NEXT, packing progress and grouping, featured trip and next stops. |
+| `test/widgets/login_screen_test.dart` | **Login form**: empty / invalid input shows the errors and never calls the server; a 401 shows "Email or password is incorrect". The `AuthRepository` is a mocktail mock. |
+| `test/widgets/budget_ring_test.dart` | **BudgetRing**: the colour rule (75 % amber, 100 % red), the animation from 0 to the value, and the screen-reader label (also over 100 %). |
+
+**Problems and fixes**
+- My first login test expected "Enter a valid email address"; the validator's message is
+  "Enter a valid email". The test now uses the real message.
