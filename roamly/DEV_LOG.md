@@ -101,3 +101,40 @@ Newest phase at the bottom.
   token and keeps the data; if a *different* user then logs in, their data is wiped first
   (`AuthRepository._startSession`), so one user never sees another user's trips.
 - `onLocalChangeProvider` is a provider so tests (and phase 4) can plug in what happens after a write.
+
+## Phase 4: Sync engine
+
+**Decisions**
+- **`SyncService` is a plain Dart class** (no Flutter, no Riverpod inside), built by `syncServiceProvider`.
+  It receives the database, a `ResourceApi Function(EntityType)` and the `SyncApi`, so tests pass mocks
+  (mocktail) and an in-memory database.
+- **One `ResourceApi` class used for all five resources**: the backend serves trips, stops, expenses,
+  journal and packing through ONE generic router (`createResourceRouters`), so the app mirrors it with one
+  small class created per resource (`resourceApiProvider(EntityType.trip)`, ...).
+- **Push → pull order**: local changes go up first, so the pull can't overwrite them. The pull also skips
+  any record that still has an outbox entry (local unsynced changes win until pushed), and children of
+  trips queued for deletion.
+- **Error handling per entry** (`_onPushFailed`): 409 VERSION_CONFLICT → server copy wins, local row marked
+  `conflict`, a notice is saved; 404 → drop the change and the local row; 400 and other 4xx → mark the
+  entry `failed` and skip that record (and its children) for the rest of the run, but keep pushing
+  unrelated records; network/timeout/5xx/401 → stop the whole run.
+- **A 409 for an already-deleted record**: the backend answers an update on a soft-deleted row with
+  VERSION_CONFLICT whose `current` has `deleted_at` set (it is found with `includeDeleted`). The engine
+  treats that as "deleted on another device" and removes the record locally.
+- **Rejected trip delete**: if deleting a trip conflicts, the trip comes back from `current` but its
+  children were soft-deleted locally, so the next pull ignores `since` and re-downloads everything.
+- **Backoff**: 5 s, 10 s, 20 s ... up to 5 minutes after network failures; reset on success. A
+  connectivity_plus "network is back" event cancels the wait and syncs immediately. connectivity_plus is
+  only a hint; `isOnline` is set by whether real requests succeed.
+- **Lock**: a `_running` flag. A sync requested while one runs sets `_runAgain`, so changes made during a
+  sync are never forgotten.
+- **Debounce**: every local write calls `scheduleSync()`, which restarts a 2-second timer, so a burst of
+  edits leads to one sync.
+- **Start/stop**: `AuthNotifier` starts the engine after login and on start-up with a saved session, and
+  stops it on logout/expiry. It is stopped BEFORE the database is cleared, so a sync in progress can't
+  write rows back into a wiped database.
+- **SyncStatus**: `syncStatusProvider` combines the engine's live state (online, syncing, last error, last
+  sync time) with database streams (pending count, failed changes, conflict notices). It is the view model
+  for the badge and the details panel, which never call the engine directly.
+- **Failed changes can be retried or discarded.** Discarding a failed create deletes the local record;
+  discarding an update/delete triggers a full re-download, so the record returns to the server's version.

@@ -7,14 +7,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../local/app_database.dart';
+import '../sync/sync_service.dart';
 import 'expense_repository.dart';
 import 'journal_repository.dart';
 import 'packing_repository.dart';
 import 'stop_repository.dart';
 import 'trip_repository.dart';
 
-/// What to do after every local write. Wired to the sync engine in phase 4.
-final onLocalChangeProvider = Provider<void Function()>((ref) => () {});
+/// What to do after every local write: schedule a sync ~2 seconds later.
+final onLocalChangeProvider = Provider<void Function()>(
+  (ref) =>
+      () => ref.read(syncServiceProvider).scheduleSync(),
+);
 
 final tripRepositoryProvider = Provider<TripRepository>(
   (ref) => TripRepository(

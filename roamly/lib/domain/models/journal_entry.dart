@@ -43,7 +43,8 @@ class JournalEntry {
   final String? stopId;
   final String body;
   final Mood? mood;
-  final String? photoUrl; // not used by the app (no photo upload), kept for sync
+  final String?
+  photoUrl; // not used by the app (no photo upload), kept for sync
   final double? lat;
   final double? lng;
   final DateTime entryDate; // a moment in time (stored in UTC)

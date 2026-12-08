@@ -25,9 +25,9 @@ class TripsDao extends DatabaseAccessor<AppDatabase>
             ..orderBy([(t) => OrderingTerm.asc(t.startDate)]))
           .watch();
 
-  Stream<Trip?> watchById(String id) =>
-      (select(trips)..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
-          .watchSingleOrNull();
+  Stream<Trip?> watchById(String id) => (select(
+    trips,
+  )..where((t) => t.id.equals(id) & t.deletedAt.isNull())).watchSingleOrNull();
 
   Future<Trip?> findById(String id) =>
       (select(trips)..where((t) => t.id.equals(id))).getSingleOrNull();
@@ -50,8 +50,9 @@ class TripsDao extends DatabaseAccessor<AppDatabase>
     await (update(expenses)..where((e) => e.tripId.equals(tripId))).write(
       ExpensesCompanion(deletedAt: Value(now)),
     );
-    await (update(journalEntries)..where((j) => j.tripId.equals(tripId)))
-        .write(JournalEntriesCompanion(deletedAt: Value(now)));
+    await (update(journalEntries)..where((j) => j.tripId.equals(tripId))).write(
+      JournalEntriesCompanion(deletedAt: Value(now)),
+    );
     await (update(packingItems)..where((p) => p.tripId.equals(tripId))).write(
       PackingItemsCompanion(deletedAt: Value(now)),
     );

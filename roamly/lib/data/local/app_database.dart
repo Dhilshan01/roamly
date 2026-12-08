@@ -53,8 +53,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   /// Opens (or creates) roamly.sqlite in the app's documents folder.
-  factory AppDatabase.onDevice() =>
-      AppDatabase(driftDatabase(name: 'roamly'));
+  factory AppDatabase.onDevice() => AppDatabase(driftDatabase(name: 'roamly'));
 
   // Increase this and add a migration when the tables change.
   @override
@@ -68,6 +67,30 @@ class AppDatabase extends _$AppDatabase {
     EntityType.journal => journalDao,
     EntityType.packing => packingDao,
   };
+
+  /// The user has read the conflict notices: remove them and the warning
+  /// icons (sync_status = conflict) on the affected records.
+  Future<void> dismissConflicts() => transaction(() async {
+    await metaDao.clearNotices();
+    final List<TableInfo> tables = [
+      trips,
+      stops,
+      expenses,
+      journalEntries,
+      packingItems,
+    ];
+    for (final table in tables) {
+      await customUpdate(
+        'UPDATE ${table.actualTableName} SET sync_status = ? '
+        'WHERE sync_status = ?',
+        variables: [
+          Variable.withString(RecordSyncStatus.synced.name),
+          Variable.withString(RecordSyncStatus.conflict.name),
+        ],
+        updates: {table},
+      );
+    }
+  });
 
   /// Deletes every row of every table (used on logout, so the next user
   /// doesn't see this user's data).

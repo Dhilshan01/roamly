@@ -109,9 +109,9 @@ class OutboxDao extends DatabaseAccessor<AppDatabase> with _$OutboxDaoMixin {
       );
 
   /// After a crash an entry may be stuck "in flight"; release them all.
-  Future<void> resetInFlight() => update(
-    outboxEntries,
-  ).write(const OutboxEntriesCompanion(inFlight: Value(false)));
+  Future<void> resetInFlight() =>
+      update(outboxEntries)
+          .write(const OutboxEntriesCompanion(inFlight: Value(false)));
 
   Future<void> remove(int id) =>
       (delete(outboxEntries)..where((o) => o.id.equals(id))).go();
@@ -121,10 +121,9 @@ class OutboxDao extends DatabaseAccessor<AppDatabase> with _$OutboxDaoMixin {
 
   /// When a trip is deleted, its children's queued changes are not needed:
   /// the server deletes the children together with the trip.
-  Future<void> removeChildrenOf(String tripId) =>
-      (delete(outboxEntries)
-            ..where((o) => o.parentId.equals(tripId) & o.inFlight.equals(false)))
-          .go();
+  Future<void> removeChildrenOf(String tripId) => (delete(
+    outboxEntries,
+  )..where((o) => o.parentId.equals(tripId) & o.inFlight.equals(false))).go();
 
   /// The server rejected the change (e.g. validation): keep it, but stop
   /// sending it until the user edits the record or discards the change.
@@ -169,16 +168,33 @@ class OutboxDao extends DatabaseAccessor<AppDatabase> with _$OutboxDaoMixin {
     return rows.map((o) => o.recordId).toSet();
   }
 
-  Stream<int> watchPendingCount() =>
-      (select(outboxEntries)..where((o) => o.failed.equals(false)))
-          .watch()
-          .map((rows) => rows.length);
+  Stream<int> watchPendingCount() => (select(
+    outboxEntries,
+  )..where((o) => o.failed.equals(false))).watch().map((rows) => rows.length);
 
   Stream<List<OutboxEntry>> watchFailed() =>
       (select(outboxEntries)
             ..where((o) => o.failed.equals(true))
             ..orderBy([(o) => OrderingTerm.asc(o.id)]))
           .watch();
+
+  /// "Retry": give every failed change another chance.
+  Future<void> clearFailed() => update(outboxEntries).write(
+    const OutboxEntriesCompanion(failed: Value(false), lastError: Value(null)),
+  );
+
+  /// Trips that are queued to be deleted. Pulled children of these trips are
+  /// ignored, so they don't reappear while the delete is waiting to be sent.
+  Future<Set<String>> tripsBeingDeleted() async {
+    final rows =
+        await (select(outboxEntries)..where(
+              (o) =>
+                  o.entity.equalsValue(EntityType.trip) &
+                  o.operation.equalsValue(OutboxOperation.delete),
+            ))
+            .get();
+    return rows.map((o) => o.recordId).toSet();
+  }
 
   Future<int> countAll() async => (await select(outboxEntries).get()).length;
 }

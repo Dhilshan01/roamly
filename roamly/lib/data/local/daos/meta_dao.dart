@@ -23,13 +23,13 @@ class MetaKeys {
 class MetaDao extends DatabaseAccessor<AppDatabase> with _$MetaDaoMixin {
   MetaDao(super.attachedDatabase);
 
-  Future<String?> getValue(String key) async =>
-      (await (select(meta)..where((m) => m.key.equals(key))).getSingleOrNull())
-          ?.value;
-
-  Future<void> setValue(String key, String value) => into(
+  Future<String?> getValue(String key) async => (await (select(
     meta,
-  ).insertOnConflictUpdate(MetaCompanion.insert(key: key, value: value));
+  )..where((m) => m.key.equals(key))).getSingleOrNull())?.value;
+
+  Future<void> setValue(String key, String value) =>
+      into(meta)
+          .insertOnConflictUpdate(MetaCompanion.insert(key: key, value: value));
 
   Future<void> removeValue(String key) =>
       (delete(meta)..where((m) => m.key.equals(key))).go();
@@ -52,10 +52,9 @@ class MetaDao extends DatabaseAccessor<AppDatabase> with _$MetaDaoMixin {
   );
 
   /// Newest first.
-  Stream<List<ConflictNotice>> watchNotices() =>
-      (select(conflictNotices)
-            ..orderBy([(n) => OrderingTerm.desc(n.createdAt)]))
-          .watch();
+  Stream<List<ConflictNotice>> watchNotices() => (select(
+    conflictNotices,
+  )..orderBy([(n) => OrderingTerm.desc(n.createdAt)])).watch();
 
   Future<void> clearNotices() => delete(conflictNotices).go();
 }

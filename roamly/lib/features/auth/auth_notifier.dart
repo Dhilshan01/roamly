@@ -5,6 +5,9 @@
 // the splash screen), then it becomes AsyncData(AuthState).
 //
 // The router watches this provider to decide between /login and /home.
+//
+// It also starts the sync engine when a user is logged in (after login, or
+// on app start with a saved session) and stops it on logout.
 
 import 'dart:async';
 
@@ -12,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/errors/app_exception.dart';
 import '../../data/repositories/auth_repository.dart';
+import '../../data/sync/sync_service.dart';
 import '../../domain/models/user.dart';
 
 /// The auth state: the user (null = logged out) and an optional message to
@@ -27,6 +31,7 @@ class AuthState {
 
 class AuthNotifier extends AsyncNotifier<AuthState> {
   AuthRepository get _repo => ref.read(authRepositoryProvider);
+  SyncService get _sync => ref.read(syncServiceProvider);
 
   @override
   Future<AuthState> build() async {
@@ -42,6 +47,8 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
       // Check the token / refresh the name in the background. If we are
       // offline this simply fails quietly and the user stays logged in.
       unawaited(_refreshProfile());
+      // Sync on app start (works offline too: it just fails and retries later).
+      unawaited(_sync.start());
     }
     return AuthState(user: user);
   }
@@ -50,6 +57,7 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
   Future<void> login(String email, String password) async {
     final user = await _repo.login(email: email, password: password);
     state = AsyncData(AuthState(user: user));
+    unawaited(_sync.start());
   }
 
   Future<void> register(String name, String email, String password) async {
@@ -59,9 +67,16 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
       password: password,
     );
     state = AsyncData(AuthState(user: user));
+    unawaited(_sync.start());
   }
 
+  /// How many local changes would be lost by logging out now.
+  Future<int> unsyncedChangeCount() => _repo.unsyncedChangeCount();
+
+  /// Logs out and deletes this user's local data. The sync engine is stopped
+  /// FIRST, so a running sync can't write rows back after the wipe.
   Future<void> logout() async {
+    _sync.stop();
     await _repo.logout();
     state = const AsyncData(AuthState());
   }
@@ -80,6 +95,7 @@ class AuthNotifier extends AsyncNotifier<AuthState> {
 
   Future<void> _expire() async {
     if (state.value?.isLoggedIn != true) return; // already logged out
+    _sync.stop();
     await _repo.expireSession();
     if (!ref.mounted) return;
     state = const AsyncData(
