@@ -9,3 +9,8 @@ import '../../domain/models/journal_entry.dart';
 final tripJournalProvider = StreamProvider.family<List<JournalEntry>, String>(
   (ref, tripId) => ref.watch(journalRepositoryProvider).watchEntries(tripId),
 );
+
+/// Every journal entry of every trip (dashboard).
+final allJournalProvider = StreamProvider<List<JournalEntry>>(
+  (ref) => ref.watch(journalRepositoryProvider).watchAllEntries(),
+);

@@ -250,3 +250,32 @@ Newest phase at the bottom.
   when a route closes. The tab now unfocuses before opening a sheet or dialog.
 - *The edit sheet sat above the bottom navigation bar*: it opened on the tab's navigator; it now uses
   `useRootNavigator: true`.
+
+## Phase 10: Dashboard, BudgetRing and the Profile sync section
+
+**Decisions**
+- **All dashboard numbers are computed locally** in `domain/dashboard.dart` (`DashboardData.compute`).
+  `dashboardProvider` combines five database streams (trips, stops, expenses, journal, packing), so the
+  dashboard updates itself after any edit or sync, and works offline. Unit-tested in
+  `test/domain/dashboard_test.dart`.
+- **Featured trip**: a trip happening now wins ("Day 2 of 5"); otherwise the next upcoming trip with a
+  countdown ("16 days to go"). Its budget (BudgetRing) and packing progress are shown.
+- **Next stops** are the next 3 across all trips. A stop without a time counts as "all day", so it stays
+  in the list for the whole of its day.
+- **BudgetRing** (`shared/widgets/budget_ring.dart`) is a `CustomPainter`: a grey track and a round-capped
+  arc from the top, animated with `TweenAnimationBuilder` (so it animates from its old value to the new
+  one). The colour is worked out from the *animated* value, so the ring turns amber and then red as it
+  fills. `BudgetRing.colorFor()` is the single colour rule; the trip card and the expenses card now use it
+  too (this replaced two copies of the same if/else).
+- **OfflineBanner** (`shared/widgets/offline_banner.dart`): a dark strip with the number of changes
+  waiting, shown only while offline (it collapses to nothing when online). It is a `liveRegion`, so
+  screen readers announce it. It is on the Dashboard and Profile now; Phase 11 adds it everywhere else.
+- **Profile sync section** reuses `SyncDetailsPanel` (the same panel as the badge's bottom sheet):
+  connection, last synced, waiting / failed counts, failed items with their error (Retry / Discard),
+  and Sync now.
+- **Pull to refresh** on the dashboard runs a sync.
+- **Responsive**: two columns at 840 px and wider; the quick stats go from 2 to 4 per row at 560 px.
+
+**Checked on the emulator**: the dashboard showed the Kandy trip (16 days to go), the ring at 4%,
+the stats (1 trip, 1 upcoming stop, 1 entry, 2/2 packed) and the next stop. With Wi-Fi and mobile data
+turned off, the offline banner appeared and Profile showed "Offline".

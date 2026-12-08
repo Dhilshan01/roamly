@@ -7,6 +7,7 @@ import '../../../core/utils/dates.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../domain/budget.dart';
 import '../../../domain/models/trip.dart';
+import '../../../shared/widgets/budget_ring.dart';
 import '../../../shared/widgets/record_sync_icon.dart';
 
 class TripCard extends StatelessWidget {
@@ -31,11 +32,7 @@ class TripCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final phase = trip.phaseOn(Dates.today());
     final percent = (budget.fraction * 100).round();
-    final barColor = budget.fraction >= 1
-        ? scheme.error
-        : budget.fraction >= 0.75
-        ? Colors.amber.shade700
-        : scheme.primary;
+    final barColor = BudgetRing.colorFor(scheme, budget.fraction);
 
     return Card(
       clipBehavior: Clip.antiAlias,

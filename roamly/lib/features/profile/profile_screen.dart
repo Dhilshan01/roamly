@@ -3,10 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme_mode_provider.dart';
 import '../../shared/widgets/confirm_dialog.dart';
+import '../../shared/widgets/offline_banner.dart';
+import '../../shared/widgets/sync_details_panel.dart';
 import '../auth/auth_notifier.dart';
 
-/// Profile tab: the user's details, the dark mode switch and logout.
-/// (The sync section is added in a later phase.)
+/// Profile tab: the user's details, the dark mode switch, the sync section
+/// (last sync, pending / failed changes, Sync now) and logout.
 /// It is a ConsumerWidget so that build() gets a `ref` to use providers.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -48,34 +50,66 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
-      body: ListView(
+      body: Column(
         children: [
-          if (user != null)
-            ListTile(
-              leading: CircleAvatar(
-                child: Text(
-                  user.name.isEmpty ? '?' : user.name[0].toUpperCase(),
+          const OfflineBanner(),
+          Expanded(
+            child: ListView(
+              children: [
+                if (user != null)
+                  ListTile(
+                    leading: CircleAvatar(
+                      child: Text(
+                        user.name.isEmpty ? '?' : user.name[0].toUpperCase(),
+                      ),
+                    ),
+                    title: Text(user.name),
+                    subtitle: Text(user.email),
+                  ),
+                const Divider(),
+                SwitchListTile(
+                  secondary: const Icon(Icons.dark_mode_outlined),
+                  title: const Text('Dark mode'),
+                  value: isDark,
+                  // read (not watch) inside a callback: we only need to call a
+                  // method once, not subscribe to changes.
+                  onChanged: (v) =>
+                      ref.read(themeModeProvider.notifier).setDark(v),
                 ),
-              ),
-              title: Text(user.name),
-              subtitle: Text(user.email),
+                const Divider(),
+                // Sync: the same panel as the badge's bottom sheet.
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: _SectionTitle('Sync'),
+                ),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  child: SyncDetailsPanel(showTitle: false),
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.logout),
+                  title: const Text('Log out'),
+                  onTap: () => _logout(context, ref),
+                ),
+              ],
             ),
-          const Divider(),
-          SwitchListTile(
-            secondary: const Icon(Icons.dark_mode_outlined),
-            title: const Text('Dark mode'),
-            value: isDark,
-            // read (not watch) inside a callback: we only need to call a
-            // method once, not subscribe to changes.
-            onChanged: (v) => ref.read(themeModeProvider.notifier).setDark(v),
-          ),
-          ListTile(
-            leading: const Icon(Icons.logout),
-            title: const Text('Log out'),
-            onTap: () => _logout(context, ref),
           ),
         ],
       ),
     );
   }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    style: Theme.of(context).textTheme.titleMedium
+        ?.copyWith(color: Theme.of(context).colorScheme.primary),
+  );
 }

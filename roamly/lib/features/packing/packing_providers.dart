@@ -9,3 +9,8 @@ import '../../domain/models/packing_item.dart';
 final tripPackingProvider = StreamProvider.family<List<PackingItem>, String>(
   (ref, tripId) => ref.watch(packingRepositoryProvider).watchItems(tripId),
 );
+
+/// Every packing item of every trip (dashboard).
+final allPackingProvider = StreamProvider<List<PackingItem>>(
+  (ref) => ref.watch(packingRepositoryProvider).watchAllItems(),
+);

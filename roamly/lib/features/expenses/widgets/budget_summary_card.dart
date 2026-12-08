@@ -7,6 +7,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../domain/budget.dart';
 import '../../../domain/models/expense.dart';
 import '../../../shared/category_styles.dart';
+import '../../../shared/widgets/budget_ring.dart';
 
 class BudgetSummaryCard extends StatelessWidget {
   const BudgetSummaryCard({super.key, required this.budget});
@@ -18,11 +19,7 @@ class BudgetSummaryCard extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final over = budget.isOverBudget && budget.total > 0;
-    final barColor = budget.fraction >= 1
-        ? scheme.error
-        : budget.fraction >= 0.75
-        ? Colors.amber.shade700
-        : scheme.primary;
+    final barColor = BudgetRing.colorFor(scheme, budget.fraction);
 
     // Biggest category first.
     final categories = budget.byCategory.entries.toList()
