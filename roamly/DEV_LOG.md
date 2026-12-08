@@ -45,3 +45,41 @@ Newest phase at the bottom.
 - *`path_provider`* was added at first, then removed: `drift_flutter` already finds the database folder.
 - *Imports*: the project uses `package:material_ui/material_ui.dart` (Lesson 1 convention, Flutter 3.50's
   Material package) rather than `package:flutter/material.dart`.
+
+## Phase 2: Domain models and the local drift database
+
+**Decisions**
+- **Domain models ARE the drift rows** (`@UseRowClass(Trip, generateInsertable: true)`). drift reads rows
+  straight into `Trip`, `Stop`, ... so there is no second "TripRow" class to map by hand. The models stay
+  plain Dart (no drift imports); only `data/local/tables.dart` knows about drift.
+- **Calendar dates are stored as `YYYY-MM-DD` text** through a `DateOnlyConverter`, the same as the server's
+  `DATE` columns. A trip on 24 Dec can then never move to 23 Dec because of a timezone, and the text still
+  sorts correctly. `Dates.daysBetween` uses UTC so a daylight-saving day (23 hours) isn't counted as 0 days.
+- **Timestamps as ISO text** (`store_date_time_values_as_text` in `build.yaml`), so the database is readable
+  in a DB inspector during the demo.
+- **Shared sync columns** (`version`, `created_at`, `updated_at`, `deleted_at`, `sync_status`) come from a
+  drift table mixin `SyncColumns`, so all five tables are guaranteed to have them.
+- **`SyncableDao` interface**: every DAO implements the same five operations the sync engine needs
+  (`saveFromServer`, `deleteForever`, `setVersion`, ...). `AppDatabase.daoFor(entity)` returns the right
+  one, so the sync engine has no `if trip ... else if stop ...` chains.
+- **Outbox design**: auto-increment id = FIFO order; `parentId` (the trip of a child record, needed for its
+  POST URL); `baseVersion`; `attempts`/`lastError`; `failed` (rejected by the server and kept for the user);
+  `inFlight` (being sent right now, see below).
+- **Coalescing is a pure function** (`coalesceChanges` in `data/sync/outbox.dart`), so it can be unit-tested
+  without a database. `OutboxDao.enqueue` applies it.
+- **The in-flight race**: if the user edits a record WHILE its update is being sent, merging the new edit
+  into that same entry would lose it (the entry is deleted when the request succeeds). Entries are marked
+  `inFlight` before sending and are never merged into; the new edit gets its own entry, and its
+  `baseVersion` is moved to the server's new version after the first request succeeds (`rebase`).
+
+**Problems and fixes**
+- *Generated `part` files use the imports of their library*: `app_database.g.dart` failed with "Trip isn't a
+  type" until the domain models were imported in `app_database.dart` itself.
+- *Name clash*: drift exports a SQL `coalesce()` function, which hid my outbox `coalesce()`; renamed to
+  `coalesceChanges()`.
+- *Column called `text`*: a drift table already has a `text()` method, so the journal column is `body` in
+  Dart and `.named('text')` in SQL. It is still sent to the API as `"text"`.
+- *`build_runner` 2.17* removed `--delete-conflicting-outputs` (it only warns now), so the command is
+  just `dart run build_runner build`.
+- *sqlite3 3.x* ships SQLite through Dart build hooks, so `NativeDatabase.memory()` works in `flutter test`
+  on Windows with no DLL to install.

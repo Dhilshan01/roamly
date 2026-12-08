@@ -1,0 +1,9 @@
+# Options for code generation (drift). Run: dart run build_runner build
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Store DateTime values as readable ISO-8601 text instead of Unix numbers,
+          # so the local database is easy to inspect while debugging.
+          store_date_time_values_as_text: true
