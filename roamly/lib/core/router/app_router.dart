@@ -16,8 +16,13 @@ import '../../features/auth/splash_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/trips/trip_detail_screen.dart';
+import '../../features/trips/trip_form_screen.dart';
 import '../../features/trips/trips_screen.dart';
 import '../../shared/widgets/app_shell.dart';
+
+// The app's top navigator. Routes that use it as their parentNavigatorKey
+// (the forms) are shown full screen, ABOVE the bottom navigation bar.
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final routerProvider = Provider<GoRouter>((ref) {
   // The router must NOT be rebuilt when the user logs in/out (that would
@@ -32,6 +37,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(authState.dispose);
 
   return GoRouter(
+    navigatorKey: _rootNavigatorKey,
     initialLocation: '/splash',
     refreshListenable: authState,
     redirect: (context, state) {
@@ -89,6 +95,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/trips',
                 builder: (context, state) => const TripsScreen(),
                 routes: [
+                  // /trips/new must come BEFORE /trips/:tripId, otherwise
+                  // "new" would be read as a trip id.
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (context, state) => const TripFormScreen(),
+                  ),
                   // Nested route, so the full path is /trips/:tripId.
                   // Being a child of /trips gives the detail screen a back arrow.
                   GoRoute(
@@ -96,6 +109,15 @@ final routerProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => TripDetailScreen(
                       tripId: state.pathParameters['tripId']!,
                     ),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => TripFormScreen(
+                          tripId: state.pathParameters['tripId'],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

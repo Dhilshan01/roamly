@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme_mode_provider.dart';
+import '../../shared/widgets/confirm_dialog.dart';
 import '../auth/auth_notifier.dart';
 
 /// Profile tab: the user's details, the dark mode switch and logout.
@@ -9,6 +10,28 @@ import '../auth/auth_notifier.dart';
 /// It is a ConsumerWidget so that build() gets a `ref` to use providers.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
+
+  /// Logging out deletes the local database, so changes that were never sent
+  /// to the server would be lost: warn first if there are any.
+  Future<void> _logout(BuildContext context, WidgetRef ref) async {
+    final auth = ref.read(authProvider.notifier);
+    final unsynced = await auth.unsyncedChangeCount();
+    if (!context.mounted) return;
+    final confirmed = await confirmDialog(
+      context,
+      title: 'Log out?',
+      message: unsynced == 0
+          ? 'Your trips are safely synced. They will be downloaded again '
+                'when you log back in.'
+          : 'You have $unsynced change${unsynced == 1 ? '' : 's'} that '
+                "haven't been synced yet. Logging out now will delete "
+                '${unsynced == 1 ? 'it' : 'them'}. Connect to the internet '
+                'and sync first to keep them.',
+      confirmLabel: unsynced == 0 ? 'Log out' : 'Log out anyway',
+      destructive: unsynced > 0,
+    );
+    if (confirmed) await auth.logout();
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -49,7 +72,7 @@ class ProfileScreen extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('Log out'),
-            onTap: () => ref.read(authProvider.notifier).logout(),
+            onTap: () => _logout(context, ref),
           ),
         ],
       ),

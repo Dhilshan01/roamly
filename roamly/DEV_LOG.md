@@ -138,3 +138,31 @@ Newest phase at the bottom.
   for the badge and the details panel, which never call the engine directly.
 - **Failed changes can be retried or discarded.** Discarding a failed create deletes the local record;
   discarding an update/delete triggers a full re-download, so the record returns to the server's version.
+
+## Phase 5: Trips list, trip form, trip detail
+
+**Decisions**
+- **Budget maths is pure Dart** (`domain/budget.dart`, `BudgetSummary.of(trip, expenses)`), with the same rule as
+  the backend summary (only the trip's currency counts). It is used by the trips list, and later by the
+  expenses tab and the dashboard, all from the LOCAL database, so it works offline.
+- **The list is a derived provider**: `visibleTripsProvider` combines the trips stream, the expenses stream
+  and the search/filter state of `TripsViewModel`. Typing in the search box never touches the database.
+- **Forms open full screen** (`parentNavigatorKey: _rootNavigatorKey`), above the bottom bar.
+  `/trips/new` is declared before `/trips/:tripId` so "new" isn't read as an id.
+- **`FormViewModel` base class**: all forms share `SaveState` (isSaving, errorMessage) and `runSave()`, which
+  ignores double taps and turns an `AppException` into a message under the form.
+- **`DateField`/`TimeField` are `FormField`s**, so date rules (end ≥ start) are validated with the rest of
+  the form and shown under the field, like text errors.
+- **Delete is available by swipe AND from a menu**, because swiping is invisible to screen readers.
+
+**Problems and fixes**
+- *Testing against the real backend found a bug the mocked tests could not*: after a 409 conflict, the pull
+  in the same sync downloaded the record again (it had just changed on the server) and reset its
+  `conflict` mark to `synced`, so the warning icon disappeared. Fix: `SyncService` remembers the records that
+  conflicted in the current run (`_conflictedThisRun`) and the pull keeps their `conflict` status.
+- *The same end-to-end run confirmed the payload formats are accepted by the zod schemas*: client UUIDs on
+  POST, `null` for cleared optional fields, `entry_date` as UTC ISO-8601 with `Z`, PATCH with only
+  `is_packed` + `version`, and the deletion of a trip reaching a second "device" with its children.
+- *Date pickers left the keyboard open* on the previous text field; the pickers now unfocus first.
+- *RefreshIndicator* needs a scrollable child even when the list is empty, so the empty state sits in an
+  always-scrollable ListView.

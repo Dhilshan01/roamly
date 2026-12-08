@@ -113,6 +113,10 @@ class SyncService {
   bool _running = false; // the lock: true while a sync is running
   bool _runAgain = false; // a sync was requested while one was running
   bool _needsFullPull = false; // next pull ignores `since` (re-download all)
+  // Records whose change hit a conflict in the CURRENT run. The pull that
+  // follows downloads them again (they just changed on the server) and must
+  // keep their "conflict" warning instead of marking them synced.
+  final _conflictedThisRun = <String>{};
   Timer? _debounceTimer;
   Timer? _retryTimer;
   int _failedRuns = 0; // consecutive network failures, for the backoff
@@ -177,6 +181,7 @@ class SyncService {
       return;
     }
     _running = true;
+    _conflictedThisRun.clear();
     _debounceTimer?.cancel();
     _emit(_state.copyWith(isSyncing: true));
 
@@ -389,6 +394,7 @@ class SyncService {
         current['name'] ??
         await dao.displayName(entry.recordId);
 
+    _conflictedThisRun.add(entry.recordId);
     await db.transaction(() async {
       await _outbox.removeAllForRecord(entry.recordId);
       if (deletedOnServer) {
@@ -442,7 +448,12 @@ class SyncService {
           if (row['deleted_at'] != null) {
             await dao.deleteForever(id);
           } else {
-            await dao.saveFromServer(row);
+            await dao.saveFromServer(
+              row,
+              status: _conflictedThisRun.contains(id)
+                  ? RecordSyncStatus.conflict
+                  : RecordSyncStatus.synced,
+            );
           }
         }
       }
