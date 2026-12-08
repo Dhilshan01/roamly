@@ -333,3 +333,24 @@ added the two widget tests.
   plain HTTP only for the emulator/localhost hosts.
 - **Checked on the emulator**: the release APK installed over the debug one (same keys), opened
   without logging in again (the session was kept), and synced with the local API.
+
+## Phase 14: Documentation
+
+- **README.md**: features per screen, how to run the backend and the app, `API_BASE_URL`, tests, the
+  release build (with the debug-signing note) and known limitations.
+- **ARCHITECTURE.md**: rewritten from the Phase 1 version. It has a Mermaid architecture diagram, the
+  layer rules, the offline write path and coalescing table, the sync rules, a Mermaid **sequence diagram**
+  (offline edit → reconnect → push with a 409 conflict → pull), a table of every local table and its
+  fields, and the routes.
+- **PACKAGES.md**: each package, its version, what it does here and why it was chosen; also what was
+  considered and left out.
+- **TEST_CASES.md**: 10 cases (Test ID | Scenario | Input | Expected | Actual | Status). TC08 records that
+  the packing PATCH test failed at first and passed after the backend fix.
+- The root `README.md` linked to `backend/README.md`, which no longer exists; it now points to the
+  "Running the backend" section of `roamly/README.md`.
+
+## Packages added beyond the brief
+
+- **`material_ui`** (Phase 1): in Flutter 3.50 the Material widgets are a separate package, so every
+  screen imports `package:material_ui/material_ui.dart`. Without it there are no Material widgets.
+- No other packages were added.

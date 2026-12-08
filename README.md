@@ -6,7 +6,7 @@ CI6330 Mobile Application Development, Coursework 2.
 | Folder | What it is |
 |---|---|
 | [`roamly/`](roamly/) | Flutter app (Android + iOS), MVVM + Riverpod + go_router. See [`roamly/ARCHITECTURE.md`](roamly/ARCHITECTURE.md). |
-| [`backend/`](backend/) | REST API: Node.js, Express, PostgreSQL. See [`backend/README.md`](backend/README.md) to run it. |
+| [`backend/`](backend/) | REST API: Node.js, Express, PostgreSQL. See [`roamly/README.md`](roamly/README.md#running-the-backend) to run it. |
 
 ## Quick start
 
