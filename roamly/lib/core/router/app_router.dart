@@ -14,6 +14,7 @@ import '../../features/auth/login_screen.dart';
 import '../../features/auth/register_screen.dart';
 import '../../features/auth/splash_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/expenses/expense_form_screen.dart';
 import '../../features/itinerary/stop_form_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/trips/trip_detail_screen.dart';
@@ -136,6 +137,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                         builder: (context, state) => StopFormScreen(
                           tripId: state.pathParameters['tripId']!,
                           stopId: state.pathParameters['stopId'],
+                        ),
+                      ),
+                      // Expenses: /trips/:tripId/expenses/new and /:expenseId
+                      GoRoute(
+                        path: 'expenses/new',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => ExpenseFormScreen(
+                          tripId: state.pathParameters['tripId']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'expenses/:expenseId',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => ExpenseFormScreen(
+                          tripId: state.pathParameters['tripId']!,
+                          expenseId: state.pathParameters['expenseId'],
                         ),
                       ),
                     ],

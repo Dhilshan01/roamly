@@ -186,3 +186,20 @@ Newest phase at the bottom.
 - *Deleting from an edit form left the form open*: the database stream updates as soon as the stop is
   deleted, the screen swaps the form for "no longer exists", and the form's `mounted` check failed before
   `pop()`. Fix: get the `GoRouter` and `ScaffoldMessenger` BEFORE the delete and use them afterwards.
+
+## Phase 7: Expenses tab and expense form
+
+**Decisions**
+- **Budget maths stays in `domain/budget.dart`** (from Phase 5). The tab only shows it: spent vs budget
+  with a bar that turns amber at 75% and red at 100%, the remaining (or over-budget) amount, and one
+  horizontal bar per category.
+- **Other currencies are not converted.** There is no exchange-rate source offline, so only expenses in the
+  trip's currency count towards the budget; the card says how many are left out, and the form warns
+  when a different currency is picked.
+- **One place for category looks** (`shared/category_styles.dart`): each expense category has an icon and
+  a colour, used by the list, the chips in the form and the breakdown bars, so they always match.
+- **Grouped by date, newest first**, with each day's total in the header. Swipe left to delete (with a
+  confirm dialog), tap to edit.
+- **Date range in the form**: 30 days before the trip to 30 days after it (e.g. a hotel paid in advance).
+  A new expense defaults to today during the trip, otherwise the first day.
+- **Linked stop is optional**; if the linked stop was deleted the form simply shows "None".
