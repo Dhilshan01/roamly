@@ -1,9 +1,3 @@
-// Turns a DioException into our own AppException.
-//
-// The backend always answers errors in the same envelope:
-//   { "error": { "code": "VALIDATION_ERROR", "message": "...", "details": ... } }
-// so this is the ONE place where that format is parsed.
-
 import 'package:dio/dio.dart';
 
 import '../../core/errors/app_exception.dart';
