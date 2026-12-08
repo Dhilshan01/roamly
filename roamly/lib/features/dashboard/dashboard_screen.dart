@@ -12,7 +12,6 @@ import '../../data/sync/sync_status.dart';
 import '../../domain/dashboard.dart';
 import '../../shared/widgets/async_value_view.dart';
 import '../../shared/widgets/empty_state.dart';
-import '../../shared/widgets/offline_banner.dart';
 import '../../shared/widgets/sync_status_badge.dart';
 import '../auth/auth_notifier.dart';
 import 'dashboard_providers.dart';
@@ -41,45 +40,37 @@ class DashboardScreen extends ConsumerWidget {
         title: const Text('Roamly'),
         actions: const [SyncStatusBadge(), SizedBox(width: 8)],
       ),
-      body: Column(
-        children: [
-          const OfflineBanner(),
-          Expanded(
-            child: AsyncValueView(
-              value: ref.watch(dashboardProvider),
-              data: (data) => RefreshIndicator(
-                onRefresh: () =>
-                    ref.read(syncStatusProvider.notifier).syncNow(),
-                child: ListView(
-                  // Always scrollable, so pull-to-refresh works even when
-                  // the content is short.
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                  children: [
-                    Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1000),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              firstName.isEmpty
-                                  ? '${_greeting(DateTime.now())}!'
-                                  : '${_greeting(DateTime.now())}, $firstName',
-                              style: theme.textTheme.headlineSmall,
-                            ),
-                            const SizedBox(height: 16),
-                            _DashboardBody(data: data),
-                          ],
-                        ),
+      body: AsyncValueView(
+        value: ref.watch(dashboardProvider),
+        data: (data) => RefreshIndicator(
+          onRefresh: () => ref.read(syncStatusProvider.notifier).syncNow(),
+          child: ListView(
+            // Always scrollable, so pull-to-refresh works even when
+            // the content is short.
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1000),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        firstName.isEmpty
+                            ? '${_greeting(DateTime.now())}!'
+                            : '${_greeting(DateTime.now())}, $firstName',
+                        style: theme.textTheme.headlineSmall,
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 16),
+                      _DashboardBody(data: data),
+                    ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

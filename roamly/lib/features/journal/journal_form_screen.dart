@@ -18,6 +18,7 @@ import '../../shared/widgets/app_text_field.dart';
 import '../../shared/widgets/async_value_view.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/widgets/message_banner.dart';
+import '../../shared/widgets/save_button.dart';
 import '../itinerary/itinerary_providers.dart';
 import '../trips/trip_providers.dart';
 import 'journal_form_view_model.dart';
@@ -221,13 +222,10 @@ class _JournalFormState extends ConsumerState<_JournalForm> {
                     MessageBanner(message: saveState.errorMessage!),
                   ],
                   const SizedBox(height: 24),
-                  SizedBox(
-                    height: 52,
-                    child: FilledButton.icon(
-                      onPressed: saveState.isSaving ? null : _save,
-                      icon: const Icon(Icons.check),
-                      label: Text(_isEditing ? 'Save changes' : 'Save entry'),
-                    ),
+                  SaveButton(
+                    label: _isEditing ? 'Save changes' : 'Save entry',
+                    isSaving: saveState.isSaving,
+                    onPressed: _save,
                   ),
                 ],
               ),

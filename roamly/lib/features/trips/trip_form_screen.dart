@@ -17,6 +17,7 @@ import '../../shared/widgets/async_value_view.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/widgets/date_field.dart';
 import '../../shared/widgets/message_banner.dart';
+import '../../shared/widgets/save_button.dart';
 import 'trip_form_view_model.dart';
 import 'trip_providers.dart';
 
@@ -246,19 +247,10 @@ class _TripFormState extends ConsumerState<_TripForm> {
                     MessageBanner(message: saveState.errorMessage!),
                   ],
                   const SizedBox(height: 24),
-                  SizedBox(
-                    height: 52,
-                    child: FilledButton.icon(
-                      onPressed: saveState.isSaving ? null : _save,
-                      icon: saveState.isSaving
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.check),
-                      label: Text(_isEditing ? 'Save changes' : 'Create trip'),
-                    ),
+                  SaveButton(
+                    label: _isEditing ? 'Save changes' : 'Create trip',
+                    isSaving: saveState.isSaving,
+                    onPressed: _save,
                   ),
                 ],
               ),

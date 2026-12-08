@@ -279,3 +279,25 @@ Newest phase at the bottom.
 **Checked on the emulator**: the dashboard showed the Kandy trip (16 days to go), the ring at 4%,
 the stats (1 trip, 1 upcoming stop, 1 entry, 2/2 packed) and the next stop. With Wi-Fi and mobile data
 turned off, the offline banner appeared and Profile showed "Offline".
+
+## Phase 11: Polish
+
+**Changes**
+- **App name**: the Android label (`AndroidManifest.xml`) and the iOS `CFBundleName` are now "Roamly".
+- **Offline banner on every tab**: `OfflineBanner` moved into `AppShell` (under the content, above the
+  navigation bar), so it is added in one place instead of on each screen.
+- **Responsive navigation**: `AppShell` shows a bottom `NavigationBar` on phones and a `NavigationRail` on
+  the left from 840 px (tablets, landscape). Lists and forms were already limited to a readable width
+  (720 / 600 px) and centred; the Profile list now is too.
+- **Consistent save buttons**: a shared `SaveButton` (tick icon, or a spinner while saving, disabled so it
+  can't be pressed twice) replaces four slightly different copies in the trip, stop, expense and journal
+  forms.
+- **Sync feedback wherever you are**: `AppShell` listens to the sync status and shows a snackbar with a
+  "Details" button when a conflict notice or a rejected change appears. Before, these were only visible
+  in the sync sheet / Profile. `select()` is used so the listener only fires when those counts go up.
+- **Checked**: every icon-only button has a `tooltip` (which is also its accessibility label); every
+  list and form uses `AsyncValueView` (same loading spinner and error view) and an `EmptyState` when
+  empty; BudgetRing, quick stats and the offline banner have screen-reader labels.
+
+**Checked on the emulator**: landscape shows the navigation rail; dark mode checked on the expenses tab
+(category colours and the budget bar stay readable).

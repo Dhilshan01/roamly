@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/theme_mode_provider.dart';
 import '../../shared/widgets/confirm_dialog.dart';
-import '../../shared/widgets/offline_banner.dart';
 import '../../shared/widgets/sync_details_panel.dart';
 import '../auth/auth_notifier.dart';
 
@@ -50,52 +49,51 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
-      body: Column(
-        children: [
-          const OfflineBanner(),
-          Expanded(
-            child: ListView(
-              children: [
-                if (user != null)
-                  ListTile(
-                    leading: CircleAvatar(
-                      child: Text(
-                        user.name.isEmpty ? '?' : user.name[0].toUpperCase(),
-                      ),
-                    ),
-                    title: Text(user.name),
-                    subtitle: Text(user.email),
-                  ),
-                const Divider(),
-                SwitchListTile(
-                  secondary: const Icon(Icons.dark_mode_outlined),
-                  title: const Text('Dark mode'),
-                  value: isDark,
-                  // read (not watch) inside a callback: we only need to call a
-                  // method once, not subscribe to changes.
-                  onChanged: (v) =>
-                      ref.read(themeModeProvider.notifier).setDark(v),
-                ),
-                const Divider(),
-                // Sync: the same panel as the badge's bottom sheet.
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: _SectionTitle('Sync'),
-                ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(16, 8, 16, 16),
-                  child: SyncDetailsPanel(showTitle: false),
-                ),
-                const Divider(),
+      // On wide screens the settings stay a readable width.
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: ListView(
+            children: [
+              if (user != null)
                 ListTile(
-                  leading: const Icon(Icons.logout),
-                  title: const Text('Log out'),
-                  onTap: () => _logout(context, ref),
+                  leading: CircleAvatar(
+                    child: Text(
+                      user.name.isEmpty ? '?' : user.name[0].toUpperCase(),
+                    ),
+                  ),
+                  title: Text(user.name),
+                  subtitle: Text(user.email),
                 ),
-              ],
-            ),
+              const Divider(),
+              SwitchListTile(
+                secondary: const Icon(Icons.dark_mode_outlined),
+                title: const Text('Dark mode'),
+                value: isDark,
+                // read (not watch) inside a callback: we only need to call a
+                // method once, not subscribe to changes.
+                onChanged: (v) =>
+                    ref.read(themeModeProvider.notifier).setDark(v),
+              ),
+              const Divider(),
+              // Sync: the same panel as the badge's bottom sheet.
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: _SectionTitle('Sync'),
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: SyncDetailsPanel(showTitle: false),
+              ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(Icons.logout),
+                title: const Text('Log out'),
+                onTap: () => _logout(context, ref),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -19,6 +19,7 @@ import '../../shared/widgets/async_value_view.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/widgets/date_field.dart';
 import '../../shared/widgets/message_banner.dart';
+import '../../shared/widgets/save_button.dart';
 import '../trips/trip_providers.dart';
 import 'itinerary_providers.dart';
 import 'stop_form_view_model.dart';
@@ -245,13 +246,10 @@ class _StopFormState extends ConsumerState<_StopForm> {
                     MessageBanner(message: saveState.errorMessage!),
                   ],
                   const SizedBox(height: 24),
-                  SizedBox(
-                    height: 52,
-                    child: FilledButton.icon(
-                      onPressed: saveState.isSaving ? null : _save,
-                      icon: const Icon(Icons.check),
-                      label: Text(_isEditing ? 'Save changes' : 'Add stop'),
-                    ),
+                  SaveButton(
+                    label: _isEditing ? 'Save changes' : 'Add stop',
+                    isSaving: saveState.isSaving,
+                    onPressed: _save,
                   ),
                 ],
               ),

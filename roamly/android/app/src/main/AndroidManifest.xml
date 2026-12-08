@@ -7,7 +7,7 @@
     <!-- allowBackup=false: flutter_secure_storage keys cannot be restored on
          another device, so a backed-up token would just fail to decrypt. -->
     <application
-        android:label="roamly"
+        android:label="Roamly"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:networkSecurityConfig="@xml/network_security_config"
