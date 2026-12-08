@@ -83,3 +83,21 @@ Newest phase at the bottom.
   just `dart run build_runner build`.
 - *sqlite3 3.x* ships SQLite through Dart build hooks, so `NativeDatabase.memory()` works in `flutter test`
   on Windows with no DLL to install.
+
+## Phase 3: Offline-first repositories
+
+**Decisions**
+- **One write rule, in one place**: `LocalFirstRepository.saveAndQueue()` writes the local row and adds the
+  outbox entry in ONE drift transaction, then calls `onLocalChange` (which schedules a sync). A crash can
+  never leave a saved change that isn't queued, or a queued change that isn't saved.
+- **Updates take the version from the database**, not from the object the form edited: a sync may have
+  raised the version while the form was open, and using a stale version would cause a false conflict.
+- **Deleting a trip**: the trip and its children are soft-deleted locally, but only the TRIP's delete is
+  queued, and the children's queued changes are removed: the server soft-deletes the children itself.
+  If the trip was never synced (create + delete cancel out), the rows are removed for good.
+- **Packing toggle is a PATCH** with only `is_packed`, so the app uses PATCH as well as PUT. A later full
+  edit turns the queued patch into an update (see the coalescing table).
+- **Logout empties the local database** (`AppDatabase.clearAllData`). An expired session only drops the
+  token and keeps the data; if a *different* user then logs in, their data is wiped first
+  (`AuthRepository._startSession`), so one user never sees another user's trips.
+- `onLocalChangeProvider` is a provider so tests (and phase 4) can plug in what happens after a write.

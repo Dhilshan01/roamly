@@ -49,6 +49,18 @@ class SessionStorage {
     }
   }
 
+  /// The last user saved on this phone, even if their token has expired.
+  /// Used to notice when a DIFFERENT user logs in.
+  Future<User?> savedUser() async {
+    try {
+      final userJson = await _storage.read(key: _userKey);
+      if (userJson == null) return null;
+      return User.fromJson(jsonDecode(userJson) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> save(String token, User user) async {
     _token = token;
     await _storage.write(key: _tokenKey, value: token);
