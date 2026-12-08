@@ -16,6 +16,7 @@ import '../../features/auth/splash_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/expenses/expense_form_screen.dart';
 import '../../features/itinerary/stop_form_screen.dart';
+import '../../features/journal/journal_form_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/trips/trip_detail_screen.dart';
 import '../../features/trips/trip_form_screen.dart';
@@ -153,6 +154,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                         builder: (context, state) => ExpenseFormScreen(
                           tripId: state.pathParameters['tripId']!,
                           expenseId: state.pathParameters['expenseId'],
+                        ),
+                      ),
+                      // Journal: /trips/:tripId/journal/new and /:entryId
+                      GoRoute(
+                        path: 'journal/new',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => JournalFormScreen(
+                          tripId: state.pathParameters['tripId']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'journal/:entryId',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        builder: (context, state) => JournalFormScreen(
+                          tripId: state.pathParameters['tripId']!,
+                          entryId: state.pathParameters['entryId'],
                         ),
                       ),
                     ],

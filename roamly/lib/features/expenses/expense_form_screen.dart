@@ -251,6 +251,8 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                       for (final c in ExpenseCategory.values)
                         ChoiceChip(
                           avatar: Icon(c.icon, size: 18, color: c.color),
+                          // The icon already shows the choice; a tick would cover it.
+                          showCheckmark: false,
                           label: Text(c.label),
                           selected: _category == c,
                           onSelected: (_) => setState(() => _category = c),

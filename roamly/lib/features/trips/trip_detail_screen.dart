@@ -15,6 +15,7 @@ import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/record_sync_icon.dart';
 import '../expenses/expenses_tab.dart';
 import '../itinerary/itinerary_tab.dart';
+import '../journal/journal_tab.dart';
 import 'trip_providers.dart';
 
 class TripDetailScreen extends ConsumerWidget {
@@ -89,7 +90,7 @@ class TripDetailScreen extends ConsumerWidget {
                     children: [
                       ItineraryTab(trip: trip),
                       ExpensesTab(trip: trip),
-                      const _ComingSoon('Journal'),
+                      JournalTab(trip: trip),
                       const _ComingSoon('Packing'),
                     ],
                   ),

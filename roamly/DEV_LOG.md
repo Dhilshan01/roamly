@@ -203,3 +203,21 @@ Newest phase at the bottom.
 - **Date range in the form**: 30 days before the trip to 30 days after it (e.g. a hotel paid in advance).
   A new expense defaults to today during the trip, otherwise the first day.
 - **Linked stop is optional**; if the linked stop was deleted the form simply shows "None".
+
+## Phase 8: Journal tab and journal form
+
+**Decisions**
+- **Newest first** (the DAO sorts by `entry_date` descending). A row of mood chips filters the list
+  (tap the selected mood again to go back to "All"); the filter is screen state, not saved anywhere.
+- **The entry date is set when the entry is written** (by the repository, as "now" in UTC) and is kept
+  when the entry is edited, so editing an old entry does not move it to the top.
+- **Mood is optional** and can be cleared by tapping the selected chip. Text max 5000 characters,
+  matching the backend's `journalSchema`.
+- **No photos**: the spec allows it and it keeps sync simple; `photo_url` is always sent as `null`.
+
+**Checked on the emulator**: added an expense (Transport, linked to a stop) and a journal entry
+(Amazing, linked to the same stop); both synced and the budget card updated straight away.
+
+**Problems and fixes**
+- *Expense category chips*: a selected `ChoiceChip` draws its tick over the avatar icon, so the
+  category icon vanished. Fixed with `showCheckmark: false` (the highlighted chip is enough).
