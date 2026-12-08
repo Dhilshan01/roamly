@@ -221,3 +221,32 @@ Newest phase at the bottom.
 **Problems and fixes**
 - *Expense category chips*: a selected `ChoiceChip` draws its tick over the avatar icon, so the
   category icon vanished. Fixed with `showCheckmark: false` (the highlighted chip is enough).
+
+## Phase 9: Packing tab
+
+**Decisions**
+- **Tap to tick is a PATCH** with only `is_packed` (and `version`), as the spec asks. Renaming or
+  moving an item to another category is a normal PUT. Both go through the outbox like every other write,
+  so ticking items works offline.
+- **Quick add**: a text field with a category button next to it. Enter adds the item and keeps the
+  keyboard open, so a whole list can be typed quickly.
+- **Long-press opens an edit sheet** (name, category, delete); **swipe left deletes** (with a confirm
+  dialog). Both are listed in the empty state so the gestures can be found.
+- **Progress and grouping are pure Dart** (`domain/packing.dart`, tested in `test/domain/packing_test.dart`).
+  Groups follow the category order (clothes, toiletries, …), and empty categories are hidden.
+- The **view model** (`PackingViewModel`) reuses the `FormViewModel` base; errors from any action are
+  shown once as a snackbar via `ref.listen`. Ticking is disabled while a change is saving, so a double tap
+  can't toggle twice.
+
+**Problems and fixes**
+- **Backend bug (fixed with permission)**: ticking an item moved it to "Other". The backend builds its
+  update schema with `schema.partial()`, and in **zod 4 a `.default()` still applies inside `.partial()`**,
+  so `PATCH { is_packed }` was saved as `{ is_packed, category: 'other' }`. A partial trip or expense update
+  would also have reset `currency` to LKR. Fix in `backend/src/modules/resources/resource.router.js`: the
+  update schema is built from the fields with their defaults removed, so unsent fields stay unchanged.
+  Checked with real requests (packing PATCH keeps the category, trip PATCH keeps the currency, invalid
+  values still give 400) and on the emulator. Committed on its own as a `fix(backend)` commit.
+- *Keyboard came back after closing the edit sheet*: Flutter returns the focus to the quick-add field
+  when a route closes. The tab now unfocuses before opening a sheet or dialog.
+- *The edit sheet sat above the bottom navigation bar*: it opened on the tab's navigator; it now uses
+  `useRootNavigator: true`.

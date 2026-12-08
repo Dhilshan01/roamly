@@ -16,6 +16,7 @@ import '../../shared/widgets/record_sync_icon.dart';
 import '../expenses/expenses_tab.dart';
 import '../itinerary/itinerary_tab.dart';
 import '../journal/journal_tab.dart';
+import '../packing/packing_tab.dart';
 import 'trip_providers.dart';
 
 class TripDetailScreen extends ConsumerWidget {
@@ -91,7 +92,7 @@ class TripDetailScreen extends ConsumerWidget {
                       ItineraryTab(trip: trip),
                       ExpensesTab(trip: trip),
                       JournalTab(trip: trip),
-                      const _ComingSoon('Packing'),
+                      PackingTab(trip: trip),
                     ],
                   ),
                 ),
@@ -164,14 +165,4 @@ class _TripHeader extends StatelessWidget {
       ),
     );
   }
-}
-
-class _ComingSoon extends StatelessWidget {
-  const _ComingSoon(this.name);
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) =>
-      Center(child: Text('$name coming soon'));
 }
