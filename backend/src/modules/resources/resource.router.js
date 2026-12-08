@@ -14,8 +14,17 @@ export function createResourceRouters(config) {
 
   // Create: all required fields; the client may send its own UUID (for offline-created records)
   const createSchema = config.schema.extend({ id: z.string().uuid().optional() });
-  // Update: any subset of fields, plus the version the client last saw (for conflict detection)
-  const updateSchema = config.schema.partial().extend({
+  // Update: any subset of fields, plus the version the client last saw (for conflict detection).
+  // The .default() values are removed first: in zod 4 a default still applies inside .partial(),
+  // so a PATCH of { is_packed } would otherwise also reset category to 'other' (and a partial
+  // trip/expense update would reset currency to 'LKR'). A field that is not sent stays unchanged.
+  const fieldsWithoutDefaults = Object.fromEntries(
+    Object.entries(config.schema.shape).map(([key, field]) => [
+      key,
+      field instanceof z.ZodDefault ? field.unwrap() : field,
+    ]),
+  );
+  const updateSchema = z.object(fieldsWithoutDefaults).partial().extend({
     version: z.number({ required_error: 'version is required for updates' }).int().min(1),
   });
 
