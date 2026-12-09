@@ -354,3 +354,17 @@ added the two widget tests.
 - **`material_ui`** (Phase 1): in Flutter 3.50 the Material widgets are a separate package, so every
   screen imports `package:material_ui/material_ui.dart`. Without it there are no Material widgets.
 - No other packages were added.
+
+## After Phase 14: online database on Supabase
+
+- The lecturer asked for an online database as well as the offline one. The backend already used
+  PostgreSQL, so the online database is now a **hosted PostgreSQL on Supabase**. Only `backend/.env`
+  changed (`DATABASE_URL` = Session pooler string, `DB_SSL=true`); no code changed.
+- Supabase is used **only as the database**. Its own auth and API would have replaced the Express backend
+  and the sync protocol, so they are not used.
+- The **Session pooler** connection string is used because the direct one is IPv6-only.
+- `npm run migrate` created the tables on Supabase. The developer's account and demo trip were copied
+  from the local Docker database (same ids and versions, one transaction), so the app kept working without
+  logging in again. Test accounts were not copied.
+- **Checked**: register / create / PATCH / sync / delete through the API on Supabase, then a packing item
+  added on the emulator synced and appeared in the Supabase table.
