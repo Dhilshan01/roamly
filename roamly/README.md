@@ -54,8 +54,8 @@ npm run dev                   # http://localhost:4000/api, restarts on file chan
 
 **Online database (Supabase).** The project's online database is a hosted PostgreSQL on
 [Supabase](https://supabase.com). Only the connection changes, the backend code is the same. In
- set  to the project's **Session pooler** connection string (host
-, port 5432) and , then run  once. The rows can be
+`backend/.env` set `DATABASE_URL` to the project's **Session pooler** connection string (host
+`…pooler.supabase.com`, port 5432) and `DB_SSL=true`, then run `npm run migrate` once. The rows can be
 seen in Supabase's Table Editor. (The direct connection string is IPv6-only, so the pooler is used.)
 
 So Roamly has two databases: the **offline** one (SQLite on the phone, what the screens read) and the
