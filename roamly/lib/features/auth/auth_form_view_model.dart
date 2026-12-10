@@ -1,9 +1,3 @@
-// View model for the Login and Register forms.
-//
-// It holds only what the FORM needs: "is it submitting?", a general error
-// message, and per-field errors that came back from the server. The actual
-// login is done by AuthNotifier (app-wide auth state).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/errors/app_exception.dart';

@@ -1,14 +1,6 @@
-// Journal form: write an entry (/trips/:tripId/journal/new) or edit / delete
-// one (/trips/:tripId/journal/:entryId).
-//
-// Validation matches the backend's journalSchema: text required (max 5000),
-// mood optional (one of the five moods), stop optional. No photo: photo_url
-// is always null in this app.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/utils/validators.dart';
 import '../../domain/models/journal_entry.dart';
 import '../../domain/models/stop.dart';

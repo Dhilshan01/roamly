@@ -1,7 +1,4 @@
-// Read-only providers for itinerary stops (from the local database).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/models/stop.dart';
 

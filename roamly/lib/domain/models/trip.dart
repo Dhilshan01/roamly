@@ -1,14 +1,3 @@
-// A trip, e.g. "Christmas in Kandy", 24–28 Dec, budget 60,000 LKR.
-//
-// Every syncable model has the same "sync" fields as its server table:
-//   version     – incremented by the server on every change (optimistic locking)
-//   createdAt / updatedAt / deletedAt (soft delete)
-//   syncStatus  – LOCAL only: synced / pending / conflict
-//
-// The class is immutable. copyWith() returns a changed copy; for nullable
-// fields pass a function, e.g. copyWith(coverImage: () => null), so that
-// "set to null" and "leave unchanged" can be told apart.
-
 import '../../core/utils/dates.dart';
 import 'json_read.dart';
 import 'record_sync_status.dart';

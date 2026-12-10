@@ -1,8 +1,3 @@
-// Home tab: a greeting, the trip happening now (or the next one) with a
-// countdown, its budget (BudgetRing), quick stats and the next 3 stops.
-// Everything comes from the local database (see dashboard_providers.dart),
-// so the dashboard works offline. Pull down to sync now.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';

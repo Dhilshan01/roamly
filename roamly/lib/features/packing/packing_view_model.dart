@@ -1,9 +1,4 @@
-// View model for the packing tab: add, tick / untick, edit and delete items.
-// Every method goes through runSave(), so a failure (e.g. the item was
-// deleted by a sync meanwhile) ends up in state.errorMessage for the screen.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/models/packing_item.dart';
 import '../../shared/view_models/form_view_model.dart';

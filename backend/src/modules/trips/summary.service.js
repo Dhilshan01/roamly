@@ -1,9 +1,7 @@
 import { query } from '../../db/pool.js';
 import { AppError } from '../../utils/AppError.js';
 
-// Everything the trip dashboard needs, in one request.
-// Spending only totals expenses in the trip's own currency; others are counted separately
-// so the app can show "+2 expenses in other currencies" instead of adding LKR to USD.
+
 export async function getTripSummary(userId, tripId) {
   const { rows: [trip] } = await query(
     `SELECT *, (start_date - CURRENT_DATE) AS days_until_start,

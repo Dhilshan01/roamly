@@ -1,7 +1,4 @@
-// View model for the stop form (create, edit, delete).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/models/stop.dart';
 import '../../shared/view_models/form_view_model.dart';

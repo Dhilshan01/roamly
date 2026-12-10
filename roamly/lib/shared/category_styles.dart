@@ -1,10 +1,4 @@
-// The icon and colour of every category, in ONE place, so an expense
-// category or a packing category looks the same on every screen.
-// (The categories themselves are defined in domain/models; this file only
-// adds the Flutter look, which the domain layer must not know about.)
-
 import 'package:material_ui/material_ui.dart';
-
 import '../domain/models/expense.dart';
 import '../domain/models/journal_entry.dart';
 import '../domain/models/packing_item.dart';

@@ -1,6 +1,3 @@
-// The big card at the top of the dashboard: the trip happening now (or the
-// next one) with a countdown. Tapping it opens the trip.
-
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 

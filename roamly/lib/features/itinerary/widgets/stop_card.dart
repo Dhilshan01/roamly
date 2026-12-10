@@ -1,8 +1,4 @@
-// One stop in the itinerary timeline: title, location, notes, sync state,
-// and a "Now" / "Next" label when it is the highlighted stop.
-
 import 'package:material_ui/material_ui.dart';
-
 import '../../../domain/itinerary.dart';
 import '../../../domain/models/stop.dart';
 import '../../../shared/widgets/record_sync_icon.dart';

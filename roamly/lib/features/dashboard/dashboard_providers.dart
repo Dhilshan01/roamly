@@ -1,8 +1,3 @@
-// The dashboard's data: five local database streams combined into one
-// DashboardData. Because every input is a stream, the dashboard updates by
-// itself whenever a trip, stop, expense, entry or packing item changes
-// (locally or through a sync).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/dashboard.dart';

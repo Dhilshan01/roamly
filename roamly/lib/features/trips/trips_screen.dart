@@ -1,11 +1,6 @@
-// Trips list (/trips): search, filter chips, pull-to-refresh (= sync),
-// swipe-to-delete with confirmation, and a button to add a trip.
-// All data comes from the local database, so it works offline.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../domain/models/trip.dart';
 import '../../shared/widgets/async_value_view.dart';
 import '../../shared/widgets/confirm_dialog.dart';

@@ -1,5 +1,3 @@
-// Budget of the featured trip: the BudgetRing plus spent / left in words.
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/utils/formatters.dart';

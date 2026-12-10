@@ -1,11 +1,6 @@
-// Journal tab of the trip detail screen: the trip's entries, newest first,
-// each with its mood and linked stop. The chips at the top filter by mood.
-// Tap an entry to edit it; swipe it away to delete it.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/utils/formatters.dart';
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/models/journal_entry.dart';

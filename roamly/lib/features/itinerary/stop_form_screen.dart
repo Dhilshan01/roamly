@@ -1,14 +1,6 @@
-// Stop form: add a stop (/trips/:tripId/stops/new?day=2) or edit / delete
-// one (/trips/:tripId/stops/:stopId).
-//
-// Validation matches the backend's stopSchema: day >= 1 (here limited to the
-// trip's days), title required (max 100), location max 200, time "HH:mm"
-// (guaranteed by the time picker), notes max 1000.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/utils/formatters.dart';
 import '../../core/utils/validators.dart';
 import '../../domain/itinerary.dart';

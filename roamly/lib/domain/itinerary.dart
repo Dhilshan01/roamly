@@ -1,8 +1,3 @@
-// Itinerary rules, in plain Dart so they are easy to test:
-//   - which calendar date a stop is on (trip start + day number),
-//   - grouping stops into Day 1 ... Day N,
-//   - which stop is happening NOW or is NEXT (highlighted in the timeline).
-
 import 'models/stop.dart';
 import 'models/trip.dart';
 
@@ -40,9 +35,6 @@ class ItineraryDay {
   final List<Stop> stops;
 }
 
-/// Day 1 ... Day N for the whole trip (empty days included, so each day gets
-/// an "Add stop" button). If the trip was shortened after stops were added,
-/// stops on days past the end still appear, as extra days.
 List<ItineraryDay> groupByDay(Trip trip, List<Stop> stops) {
   final lastDay = stops.fold<int>(
     trip.durationDays,
@@ -67,11 +59,7 @@ class HighlightedStop {
   final StopHighlight kind;
 }
 
-/// The stop to highlight at [now]:
-///   NOW  – the latest stop that started earlier today,
-///   NEXT – otherwise, the first stop that hasn't started yet.
-/// Returns null when every stop is in the past (or there are none).
-/// [stops] must be in itinerary order.
+
 HighlightedStop? findCurrentOrNextStop(
   Trip trip,
   List<Stop> stops,

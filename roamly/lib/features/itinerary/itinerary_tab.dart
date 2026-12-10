@@ -1,11 +1,6 @@
-// Itinerary tab of the trip detail screen: the trip's stops grouped by day
-// (Day 1 ... Day N), each day drawn with the ItineraryTimeline component.
-// Tap a stop to edit it; each day has its own "Add stop" button.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/utils/formatters.dart';
 import '../../domain/itinerary.dart';
 import '../../domain/models/trip.dart';

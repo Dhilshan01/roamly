@@ -1,9 +1,3 @@
-// Login screen (the View). It only:
-//   - draws the form,
-//   - validates input with the shared validators,
-//   - calls the view model, and shows its state (loading / errors).
-// It never talks to dio or storage directly.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';

@@ -1,10 +1,5 @@
 -- Roamly initial schema
--- Every syncable table carries the same sync columns:
---   id          UUID generated on the PHONE, so records created offline already have their final id
---   updated_at  used by GET /sync/changes to find what changed since the last sync
---   deleted_at  soft delete, so deletions can be synced to other devices
---   version     optimistic locking: an update must send the version it last saw, otherwise 409 Conflict
--- user_id is stored on every table (not just trips) so ownership checks and sync queries stay simple.
+
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 

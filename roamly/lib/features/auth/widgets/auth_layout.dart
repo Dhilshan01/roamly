@@ -1,7 +1,3 @@
-// The shared frame of the Login and Register screens: app logo, a title,
-// and the form centred with a maximum width (so it looks right on phones
-// and doesn't stretch across a tablet screen).
-
 import 'package:material_ui/material_ui.dart';
 
 class AuthLayout extends StatelessWidget {

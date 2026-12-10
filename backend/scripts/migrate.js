@@ -1,5 +1,3 @@
-// Runs every .sql file in db/migrations that hasn't been applied yet, in filename order.
-// Usage: npm run migrate
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

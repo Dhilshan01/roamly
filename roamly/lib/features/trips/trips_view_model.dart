@@ -1,8 +1,4 @@
-// View model for the Trips list: the search text, the selected filter chip,
-// and the resulting list of trips (each with its budget use).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../core/utils/dates.dart';
 import '../../data/repositories/repository_providers.dart';
 import '../../data/sync/sync_status.dart';

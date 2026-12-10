@@ -1,6 +1,3 @@
-// One itinerary stop, e.g. "Temple of the Tooth", day 2 at 09:30.
-// See trip.dart for the meaning of the sync fields and of copyWith.
-
 import 'json_read.dart';
 import 'record_sync_status.dart';
 

@@ -2,9 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { query } from '../../db/pool.js';
 import { AppError } from '../../utils/AppError.js';
 
-// Generic data-access layer shared by trips, stops, expenses, journal entries and packing items.
-// Table and column names come from resources.config.js (never from the request), so building
-// them into SQL is safe; every value goes through $n parameters.
+
 export function createRepository({ table, schema, parentKey, orderBy, searchColumns = [], cascadeTo = [] }) {
   const columns = Object.keys(schema.shape);
 
@@ -24,8 +22,7 @@ export function createRepository({ table, schema, parentKey, orderBy, searchColu
     if (!rowCount) throw new AppError(404, 'TRIP_NOT_FOUND', 'Trip not found');
   }
 
-  // Called when an update/delete matched no row: either the record doesn't exist,
-  // or the client's version is stale (someone changed it since the client last synced).
+  
   async function conflictOrNotFound(userId, id) {
     const current = await findOwned(userId, id, { includeDeleted: true });
     if (!current) throw new AppError(404, 'NOT_FOUND', 'Record not found');
@@ -57,9 +54,7 @@ export function createRepository({ table, schema, parentKey, orderBy, searchColu
       return row;
     },
 
-    // The phone may send its own UUID. If the same create is retried (e.g. the response was lost
-    // while offline sync was running), ON CONFLICT makes it idempotent: we return the existing row
-    // instead of creating a duplicate.
+    
     async create(userId, data, parentId) {
       if (parentKey) await assertTripOwned(userId, parentId);
       const id = data.id ?? randomUUID();
@@ -96,8 +91,7 @@ export function createRepository({ table, schema, parentKey, orderBy, searchColu
       return rows[0] ?? conflictOrNotFound(userId, id);
     },
 
-    // Soft delete. `version` is optional: if given, the delete is rejected when the record
-    // changed since the client saw it. Deleting an already-deleted record succeeds (idempotent retry).
+    
     async remove(userId, id, version) {
       const params = [id, userId];
       let versionClause = '';

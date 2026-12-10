@@ -12,9 +12,7 @@ export const EXPENSE_CATEGORIES = ['food', 'transport', 'accommodation', 'activi
 export const PACKING_CATEGORIES = ['clothes', 'toiletries', 'electronics', 'documents', 'health', 'other'];
 export const MOODS = ['amazing', 'good', 'okay', 'tired', 'bad'];
 
-// The keys of each schema are also the writable columns of its table (see resources.config.js).
-// The end_date >= start_date rule is enforced by a CHECK constraint in the database,
-// because a zod .refine() can't be combined with .partial() for updates.
+
 export const tripSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(100),
   destination: z.string().trim().min(1, 'Destination is required').max(100),

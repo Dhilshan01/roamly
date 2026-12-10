@@ -1,8 +1,4 @@
-// The top of the Expenses tab: spent vs budget, what is left, and how the
-// spending splits across categories (simple horizontal bars).
-
 import 'package:material_ui/material_ui.dart';
-
 import '../../../core/utils/formatters.dart';
 import '../../../domain/budget.dart';
 import '../../../domain/models/expense.dart';

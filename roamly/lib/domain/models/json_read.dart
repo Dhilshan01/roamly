@@ -1,7 +1,3 @@
-// Helpers for reading values from the backend's JSON safely.
-// PostgreSQL NUMERIC arrives as a JSON number that may be an int (1500) or a
-// double (1500.5), and timestamps arrive as ISO-8601 strings.
-
 double readDouble(Object? value) => (value as num? ?? 0).toDouble();
 
 double? readNullableDouble(Object? value) => (value as num?)?.toDouble();

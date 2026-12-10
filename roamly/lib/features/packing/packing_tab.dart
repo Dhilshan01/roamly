@@ -1,12 +1,5 @@
-// Packing tab of the trip detail screen: a progress bar, a quick-add row and
-// the checklist grouped by category.
-//   - tap an item        → tick / untick it (sent to the server as a PATCH)
-//   - long-press an item → rename, change category or delete
-//   - swipe an item left → delete
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../domain/models/packing_item.dart';
 import '../../domain/models/trip.dart';
 import '../../domain/packing.dart';

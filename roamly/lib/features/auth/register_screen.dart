@@ -1,6 +1,3 @@
-// Register screen. Same structure as LoginScreen, with the backend's
-// registration rules: name >= 2 characters, a valid email, password >= 8.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';

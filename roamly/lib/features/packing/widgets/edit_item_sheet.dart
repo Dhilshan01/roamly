@@ -1,8 +1,4 @@
-// Bottom sheet to rename an item, move it to another category or delete it.
-// Opened with a long press on an item.
-
 import 'package:material_ui/material_ui.dart';
-
 import '../../../core/utils/validators.dart';
 import '../../../domain/models/packing_item.dart';
 import '../../../shared/category_styles.dart';

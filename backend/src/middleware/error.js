@@ -1,8 +1,7 @@
 import { ZodError } from 'zod';
 import { AppError } from '../utils/AppError.js';
 
-// Every error response has the same shape, so the Flutter client can parse it in one place:
-// { "error": { "code": "VALIDATION_ERROR", "message": "...", "details": ... } }
+
 const send = (res, status, code, message, details) =>
   res.status(status).json({ error: { code, message, ...(details !== undefined && { details }) } });
 

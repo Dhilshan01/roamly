@@ -1,5 +1,3 @@
-// The next 3 itinerary stops across all trips. Tapping one opens its trip.
-
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 

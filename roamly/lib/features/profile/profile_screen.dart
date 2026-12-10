@@ -1,19 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/theme/theme_mode_provider.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/widgets/sync_details_panel.dart';
 import '../auth/auth_notifier.dart';
 
-/// Profile tab: the user's details, the dark mode switch, the sync section
-/// (last sync, pending / failed changes, Sync now) and logout.
-/// It is a ConsumerWidget so that build() gets a `ref` to use providers.
+
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
-
-  /// Logging out deletes the local database, so changes that were never sent
-  /// to the server would be lost: warn first if there are any.
   Future<void> _logout(BuildContext context, WidgetRef ref) async {
     final auth = ref.read(authProvider.notifier);
     final unsynced = await auth.unsyncedChangeCount();

@@ -1,11 +1,6 @@
-// Expenses tab of the trip detail screen: total vs budget and a category
-// breakdown at the top, then every expense grouped by date (newest first).
-// Tap an expense to edit it; swipe it away to delete it.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/utils/formatters.dart';
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/models/expense.dart';

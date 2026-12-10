@@ -1,7 +1,4 @@
-// Read-only providers for the packing list (from the local database).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/models/packing_item.dart';
 

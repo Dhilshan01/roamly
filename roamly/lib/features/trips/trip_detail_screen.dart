@@ -1,10 +1,6 @@
-// Trip detail (/trips/:tripId): a header with the trip's key facts, edit and
-// delete actions, and four tabs: Itinerary | Expenses | Journal | Packing.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/utils/dates.dart';
 import '../../core/utils/formatters.dart';
 import '../../data/repositories/repository_providers.dart';

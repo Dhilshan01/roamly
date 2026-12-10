@@ -22,9 +22,7 @@ api.get('/trips/:id/summary', async (req, res) => {
 api.use('/trips', trips.collection);
 api.use('/trips', trips.item);
 
-// Trip children: list/create under the trip, read/update/delete by their own id
-//   GET/POST          /trips/:tripId/stops
-//   GET/PUT/PATCH/DEL /stops/:id
+
 for (const name of ['stops', 'expenses', 'journal', 'packing']) {
   const { collection, item } = createResourceRouters(resources[name]);
   api.use(`/trips/:tripId/${name}`, collection);

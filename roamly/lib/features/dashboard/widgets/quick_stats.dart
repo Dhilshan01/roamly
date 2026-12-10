@@ -1,6 +1,3 @@
-// Four small numbers: trips, upcoming stops, journal entries and how much of
-// the featured trip is packed. Two per row on phones, four on wide screens.
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/dashboard.dart';

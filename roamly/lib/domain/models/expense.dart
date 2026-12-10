@@ -1,6 +1,3 @@
-// One expense, e.g. 2,500 LKR for a tuk-tuk on 25 Dec.
-// See trip.dart for the meaning of the sync fields and of copyWith.
-
 import '../../core/utils/dates.dart';
 import 'json_read.dart';
 import 'record_sync_status.dart';

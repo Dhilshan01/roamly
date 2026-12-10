@@ -1,13 +1,4 @@
 import { tripSchema, stopSchema, expenseSchema, journalSchema, packingSchema } from './schemas.js';
-
-// One entry per syncable resource. The generic repository and router read this config,
-// so adding a new entity is: a migration + a schema + one entry here.
-//   table         – database table (fixed strings only, never user input)
-//   schema        – zod schema; its keys are the writable columns
-//   parentKey     – foreign key to the owning trip (null for trips themselves)
-//   orderBy       – default sort for list endpoints
-//   searchColumns – columns matched by ?q= on list endpoints
-//   cascadeTo     – child tables soft-deleted together with this record
 export const resources = {
   trips: {
     table: 'trips',

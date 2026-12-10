@@ -1,7 +1,4 @@
-// Read-only providers for expenses (from the local database).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/models/expense.dart';
 

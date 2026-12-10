@@ -1,9 +1,4 @@
-// Read-only providers for trips, shared by several screens (trips list, trip
-// detail, dashboard). They all come from the LOCAL database through watch()
-// streams, so they update instantly and work offline.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/budget.dart';
 import '../../domain/models/expense.dart';

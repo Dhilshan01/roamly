@@ -1,9 +1,3 @@
-// A travel journal entry: some text, an optional mood and an optional stop.
-// See trip.dart for the meaning of the sync fields and of copyWith.
-//
-// Note: the text is called `body` in Dart because drift tables already have a
-// method called text(); it is still sent to the API as "text".
-
 import 'json_read.dart';
 import 'record_sync_status.dart';
 

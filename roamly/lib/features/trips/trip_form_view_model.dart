@@ -1,7 +1,4 @@
-// View model for the trip form (create and edit).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../data/repositories/repository_providers.dart';
 import '../../domain/models/trip.dart';
 import '../../shared/view_models/form_view_model.dart';

@@ -1,13 +1,6 @@
-// Trip form: create a trip (/trips/new) or edit one (/trips/:tripId/edit).
-//
-// Validation matches the backend's tripSchema: title and destination are
-// required (max 100 characters), end date >= start date, budget >= 0, and a
-// 3-letter currency.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/config/app_config.dart';
 import '../../core/utils/dates.dart';
 import '../../core/utils/validators.dart';

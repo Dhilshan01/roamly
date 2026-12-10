@@ -1,8 +1,3 @@
-// Budget maths for one trip, computed LOCALLY from the expenses in the
-// database (so it works offline). Same rules as the backend's
-// /trips/:id/summary: only expenses in the trip's own currency are added up;
-// the others are counted separately (we never add LKR to USD).
-
 import 'models/expense.dart';
 import 'models/trip.dart';
 

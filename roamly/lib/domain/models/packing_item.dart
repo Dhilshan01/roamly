@@ -1,6 +1,3 @@
-// One packing-list item, e.g. "Passport" (documents), packed or not.
-// See trip.dart for the meaning of the sync fields.
-
 import 'json_read.dart';
 import 'record_sync_status.dart';
 

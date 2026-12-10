@@ -1,6 +1,3 @@
-// The logged-in user, as returned by /auth/login, /auth/register and /auth/me.
-// Immutable: to "change" a user, create a new one with copyWith().
-
 class User {
   const User({
     required this.id,

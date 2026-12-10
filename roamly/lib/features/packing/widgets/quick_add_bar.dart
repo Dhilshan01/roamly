@@ -1,9 +1,4 @@
-// The "quick add" row at the top of the packing list: type a name, pick a
-// category (the icon button) and press Enter or +. The text field keeps the
-// focus afterwards, so several items can be added in a row.
-
 import 'package:material_ui/material_ui.dart';
-
 import '../../../domain/models/packing_item.dart';
 import '../../../shared/category_styles.dart';
 

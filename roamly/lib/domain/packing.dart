@@ -1,5 +1,3 @@
-// Packing-list rules in plain Dart (no Flutter), so they are easy to test.
-
 import 'models/packing_item.dart';
 
 /// How much of a list is packed.

@@ -1,14 +1,6 @@
-// Expense form: add (/trips/:tripId/expenses/new) or edit / delete
-// (/trips/:tripId/expenses/:expenseId).
-//
-// Validation matches the backend's expenseSchema: amount > 0, a 3-letter
-// currency, one of the six categories, a date, an optional stop, note max 300.
-// The date can be picked from 30 days before to 30 days after the trip.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import '../../core/config/app_config.dart';
 import '../../core/utils/dates.dart';
 import '../../core/utils/validators.dart';

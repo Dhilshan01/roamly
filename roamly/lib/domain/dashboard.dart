@@ -1,7 +1,3 @@
-// What the dashboard shows, computed LOCALLY from the database rows (so it
-// works offline and updates the moment anything changes). Plain Dart, no
-// Flutter, so it is easy to unit-test.
-
 import '../core/utils/dates.dart';
 import 'budget.dart';
 import 'itinerary.dart';
@@ -102,10 +98,9 @@ class DashboardData {
   }
 }
 
-/// Days from [today] until [trip] starts (0 = today, negative = started).
+
 int daysUntilStart(Trip trip, DateTime today) =>
     Dates.daysBetween(Dates.dateOnly(today), trip.startDate);
 
-/// Which day of [trip] [today] is (1 = first day).
 int dayOfTrip(Trip trip, DateTime today) =>
     Dates.daysBetween(trip.startDate, Dates.dateOnly(today)) + 1;

@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Shown for a moment on start-up while the saved session is read from
-/// secure storage. The router then redirects to /home or /login.
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 

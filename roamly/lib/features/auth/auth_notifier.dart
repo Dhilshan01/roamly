@@ -1,14 +1,3 @@
-// AuthNotifier holds WHO is logged in, for the whole app.
-//
-// It is an AsyncNotifier because restoring the session from secure storage
-// is asynchronous: while it runs the state is AsyncLoading (the router shows
-// the splash screen), then it becomes AsyncData(AuthState).
-//
-// The router watches this provider to decide between /login and /home.
-//
-// It also starts the sync engine when a user is logged in (after login, or
-// on app start with a saved session) and stops it on logout.
-
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';

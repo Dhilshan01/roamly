@@ -1,8 +1,4 @@
-// One trip in the Trips list: title, destination, dates, number of days,
-// how much of the budget is used, and the record's sync state.
-
 import 'package:material_ui/material_ui.dart';
-
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../domain/budget.dart';
