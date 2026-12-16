@@ -1,9 +1,3 @@
-// GET /api/sync/changes?since=<serverTime>
-//
-// Returns every record (including soft-deleted ones) changed since the last
-// pull, grouped by resource, and the server's current time, which the app
-// stores and sends as `since` next time.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../sync/outbox.dart';

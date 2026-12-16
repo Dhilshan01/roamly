@@ -1,7 +1,3 @@
-// PackingRepository: the packing checklist of a trip. Same pattern as
-// TripRepository, plus togglePacked(), which is sent as a PATCH (only the
-// is_packed field) instead of a full PUT.
-
 import '../../core/errors/app_exception.dart';
 import '../../domain/models/packing_item.dart';
 import '../../domain/models/record_sync_status.dart';

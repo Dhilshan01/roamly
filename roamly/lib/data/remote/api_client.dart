@@ -1,10 +1,3 @@
-// A thin wrapper around dio, shared by every *Api class.
-//
-// It does three jobs so the API classes don't have to:
-//  1. Configures dio (base URL, timeouts, JSON, the auth interceptor).
-//  2. Unwraps the backend's success envelope { "data": ... } and returns `data`.
-//  3. Converts every DioException into a friendly AppException.
-
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

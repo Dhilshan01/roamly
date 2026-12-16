@@ -1,10 +1,3 @@
-// Small date helpers used by models, view models and widgets.
-//
-// Trips, stops and expenses use CALENDAR DATES ("2026-12-24"), not moments in
-// time. We keep them as local-midnight DateTime values and send them to the
-// API as "YYYY-MM-DD" text, exactly like the backend's DATE columns, so a
-// timezone difference can never shift a trip by a day.
-
 class Dates {
   Dates._();
 

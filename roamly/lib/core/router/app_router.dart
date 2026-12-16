@@ -1,10 +1,3 @@
-// All of the app's routes (URLs) are defined in this one file.
-//
-// Route guard: the router listens to the auth state and redirects:
-//   - still reading the saved session -> /splash
-//   - logged out                      -> /login (or /register)
-//   - logged in                       -> away from the auth screens, to /home
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,14 +16,10 @@ import '../../features/trips/trip_form_screen.dart';
 import '../../features/trips/trips_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 
-// The app's top navigator. Routes that use it as their parentNavigatorKey
-// (the forms) are shown full screen, ABOVE the bottom navigation bar.
+
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
 final routerProvider = Provider<GoRouter>((ref) {
-  // The router must NOT be rebuilt when the user logs in/out (that would
-  // reset navigation), so instead of ref.watch we copy the auth state into
-  // a ValueNotifier. go_router re-runs `redirect` whenever it changes.
   final authState = ValueNotifier<AsyncValue<AuthState>>(const AsyncLoading());
   ref.listen(
     authProvider,
@@ -75,9 +64,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const RegisterScreen(),
       ),
 
-      // StatefulShellRoute wraps its branches in a shared "shell" (AppShell,
-      // which draws the bottom navigation bar). `indexedStack` keeps every
-      // branch alive, so each tab remembers its own navigation stack.
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
@@ -98,15 +84,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/trips',
                 builder: (context, state) => const TripsScreen(),
                 routes: [
-                  // /trips/new must come BEFORE /trips/:tripId, otherwise
-                  // "new" would be read as a trip id.
                   GoRoute(
                     path: 'new',
                     parentNavigatorKey: _rootNavigatorKey,
                     builder: (context, state) => const TripFormScreen(),
                   ),
-                  // Nested route, so the full path is /trips/:tripId.
-                  // Being a child of /trips gives the detail screen a back arrow.
                   GoRoute(
                     path: ':tripId',
                     builder: (context, state) => TripDetailScreen(
@@ -120,8 +102,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                           tripId: state.pathParameters['tripId'],
                         ),
                       ),
-                      // Itinerary stops: /trips/:tripId/stops/new?day=2
-                      // and /trips/:tripId/stops/:stopId
                       GoRoute(
                         path: 'stops/new',
                         parentNavigatorKey: _rootNavigatorKey,

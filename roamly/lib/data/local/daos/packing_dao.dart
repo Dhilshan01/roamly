@@ -1,4 +1,3 @@
-// Database queries for packing items.
 
 import 'package:drift/drift.dart';
 

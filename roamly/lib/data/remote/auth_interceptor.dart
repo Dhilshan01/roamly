@@ -1,10 +1,3 @@
-// A dio interceptor runs on EVERY request/response, so auth is handled in
-// one place instead of in each API call.
-//
-//  - onRequest: adds "Authorization: Bearer <token>" when we have a token.
-//  - onError:   if the server says our token is invalid/expired (401 on a
-//               request that carried a token), tell the app to log out.
-
 import 'package:dio/dio.dart';
 
 class AuthInterceptor extends Interceptor {
@@ -28,8 +21,6 @@ class AuthInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final sentToken = err.requestOptions.headers['Authorization'] != null;
-    // A 401 from /auth/login (wrong password) is NOT a session problem,
-    // which is why we only react when the request actually carried a token.
     if (err.response?.statusCode == 401 && sentToken) {
       onUnauthorized();
     }

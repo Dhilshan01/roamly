@@ -1,14 +1,3 @@
-// The local SQLite tables, defined with drift.
-//
-// The five data tables MIRROR the server tables (same columns, same UUIDs),
-// plus a local `sync_status` column. drift returns rows directly as our
-// domain models thanks to @UseRowClass, so there is no second set of classes.
-//
-// Three extra tables support offline sync:
-//   outbox           – changes waiting to be sent to the server (FIFO)
-//   meta             – small key/value settings, e.g. the last sync time
-//   conflict_notices – "this trip was changed on another device" messages
-
 import 'package:drift/drift.dart';
 
 import '../../core/utils/dates.dart';

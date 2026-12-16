@@ -1,5 +1,3 @@
-// JournalRepository: journal entries of a trip. Same pattern as TripRepository.
-
 import '../../core/errors/app_exception.dart';
 import '../../domain/models/journal_entry.dart';
 import '../../domain/models/record_sync_status.dart';

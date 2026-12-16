@@ -1,7 +1,4 @@
-// Small key/value settings and the conflict notices shown to the user.
-
 import 'package:drift/drift.dart';
-
 import '../../sync/outbox.dart';
 import '../app_database.dart';
 import '../tables.dart';

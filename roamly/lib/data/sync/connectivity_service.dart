@@ -1,11 +1,3 @@
-// Wraps connectivity_plus.
-//
-// Important: connectivity_plus only says whether the phone is connected to a
-// network (Wi-Fi / mobile), NOT whether the server can be reached. So it is
-// only used as a hint: "network came back -> try a sync now". Whether we are
-// really online is decided by real requests succeeding or failing
-// (see SyncService).
-
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

@@ -16,9 +16,6 @@ class TripsDao extends DatabaseAccessor<AppDatabase>
     implements SyncableDao {
   TripsDao(super.attachedDatabase);
 
-  /// All trips that are not deleted, soonest first. watch() returns a Stream
-  /// that emits again whenever the trips table changes, so the UI is always
-  /// up to date (online or offline).
   Stream<List<Trip>> watchAll() =>
       (select(trips)
             ..where((t) => t.deletedAt.isNull())
@@ -35,7 +32,7 @@ class TripsDao extends DatabaseAccessor<AppDatabase>
   Future<void> upsert(Trip trip) =>
       into(trips).insertOnConflictUpdate(trip.toInsertable());
 
-  /// Soft-deletes a trip AND its children, like the server does.
+
   Future<void> softDeleteWithChildren(String tripId, DateTime now) async {
     await (update(trips)..where((t) => t.id.equals(tripId))).write(
       TripsCompanion(
@@ -66,7 +63,7 @@ class TripsDao extends DatabaseAccessor<AppDatabase>
     RecordSyncStatus status = RecordSyncStatus.synced,
   }) => upsert(Trip.fromJson(json).copyWith(syncStatus: status));
 
-  /// Deleting a trip for good also removes its children from this phone.
+
   @override
   Future<void> deleteForever(String id) async {
     await (delete(stops)..where((s) => s.tripId.equals(id))).go();

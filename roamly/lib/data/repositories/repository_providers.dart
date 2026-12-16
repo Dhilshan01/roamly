@@ -1,9 +1,3 @@
-// Riverpod providers for the five data repositories.
-//
-// Each repository is itself a provider built from the database provider, so
-// tests can override appDatabaseProvider with an in-memory database (or
-// override a repository directly with a fake).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../local/app_database.dart';

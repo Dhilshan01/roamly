@@ -1,7 +1,3 @@
-// TripRepository: the only way the app reads or changes trips.
-// Reads come from the local database (watch streams); writes go to the local
-// database AND the outbox (see LocalFirstRepository).
-
 import '../../core/errors/app_exception.dart';
 import '../../domain/models/record_sync_status.dart';
 import '../../domain/models/trip.dart';

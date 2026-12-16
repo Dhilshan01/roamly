@@ -1,12 +1,3 @@
-// Reusable form validators, used by every form in the app.
-//
-// Each validator returns `null` when the value is valid, or an error message
-// to show under the field. That is exactly the shape TextFormField's
-// `validator:` parameter expects.
-//
-// The rules MIRROR the backend's zod schemas (backend/src/modules/**/schemas),
-// so the user sees the problem before the request is even sent.
-
 typedef Validator = String? Function(String? value);
 
 class Validators {

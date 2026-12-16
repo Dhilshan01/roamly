@@ -1,14 +1,3 @@
-// The app-wide SYNC STATUS: everything the UI shows about syncing
-// (the badge in the app bar, the details sheet, the Profile sync section).
-//
-// It combines two sources:
-//   - the sync engine's live state (online? syncing? last error?)
-//   - counts read from the database (pending/failed changes, conflict notices),
-//     which are watch() streams, so they update by themselves.
-//
-// SyncStatusNotifier is the view model: widgets read its state and call its
-// methods (syncNow, retryFailed, ...), never the SyncService directly.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../local/app_database.dart';

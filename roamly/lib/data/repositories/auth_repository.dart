@@ -1,10 +1,4 @@
-// AuthRepository: the only class that knows HOW we log in and where the
-// session is kept. View models call it; it calls AuthApi (network),
-// SessionStorage (secure storage on the phone) and, on logout, clears the
-// local database so the next user can't see this user's data.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../domain/models/user.dart';
 import '../local/app_database.dart';
 import '../local/session_storage.dart';
@@ -17,8 +11,7 @@ class AuthRepository {
   final SessionStorage _session;
   final AppDatabase _db;
 
-  /// Called on app start. Returns the saved user WITHOUT going to the network,
-  /// so a user with a saved session can open the app while offline.
+
   Future<User?> restoreSession() => _session.load();
 
   /// Fired when the server rejects the saved token (see AuthInterceptor).
@@ -65,15 +58,10 @@ class AuthRepository {
     return user;
   }
 
-  /// Number of local changes not yet sent to the server (the logout screen
-  /// warns about them, because logging out deletes them).
   Future<int> unsyncedChangeCount() => _db.outboxDao.countAll();
-
-  /// The token expired: forget it, but keep the local data so unsynced
-  /// changes are not lost if the same user logs back in.
   Future<void> expireSession() => _session.clearToken();
 
-  /// Full logout: forget the token and the user, and empty the local database.
+
   Future<void> logout() async {
     await _session.clear();
     await _db.clearAllData();

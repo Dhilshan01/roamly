@@ -1,6 +1,3 @@
-// Formatting of dates, times and money for display, in one place so the
-// whole app looks consistent. Uses the intl package.
-
 import 'package:intl/intl.dart';
 
 class Formatters {

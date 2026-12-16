@@ -1,5 +1,3 @@
-// HTTP calls for /api/auth/*. Only knows URLs and JSON, nothing about storage.
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/models/user.dart';

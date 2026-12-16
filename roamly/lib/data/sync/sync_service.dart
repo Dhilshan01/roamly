@@ -1,27 +1,3 @@
-// SyncService: keeps the local database and the server in step.
-//
-// One sync = PUSH, then PULL:
-//
-//   PUSH  send the outbox, oldest first (so a trip is created before its stops)
-//         create -> POST (with our id), update -> PUT, patch -> PATCH,
-//         delete -> DELETE, each carrying the version the change was based on.
-//           success       -> save the server's copy locally, remove the entry
-//           409 conflict  -> the SERVER WINS: keep its copy, drop our change,
-//                            and record a notice for the user
-//           404           -> the record is gone on the server: drop it
-//           400 etc.      -> mark the entry failed, keep it, carry on with
-//                            the other records
-//           offline / timeout / 5xx -> stop, retry later with backoff
-//           401           -> stop (the auth layer logs the user out)
-//
-//   PULL  GET /sync/changes?since=<last server time> and save every changed
-//         record locally, except records that still have a local change
-//         waiting (local unsynced changes win until they are pushed).
-//
-// When does it run? On login/app start, when the network comes back, about
-// 2 seconds after each local write (debounced), on pull-to-refresh and from
-// "Sync now". Only one sync runs at a time (the _running flag).
-
 import 'dart:async';
 import 'dart:math';
 
@@ -37,8 +13,7 @@ import '../remote/sync_api.dart';
 import 'connectivity_service.dart';
 import 'outbox.dart';
 
-/// The live state of the sync engine (counts come from the database, see
-/// sync_status.dart).
+
 class SyncRunState {
   const SyncRunState({
     this.isOnline = true,
@@ -50,8 +25,6 @@ class SyncRunState {
   final bool isOnline;
   final bool isSyncing;
   final DateTime? lastSyncedAt;
-
-  /// A friendly message about the last sync failure, or null.
   final String? lastError;
 
   SyncRunState copyWith({

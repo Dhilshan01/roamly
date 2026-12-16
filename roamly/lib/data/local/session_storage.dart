@@ -1,10 +1,3 @@
-// Stores the JWT and the user in flutter_secure_storage (Android Keystore /
-// iOS Keychain), so the session survives app restarts and the token is not
-// kept in plain text.
-//
-// The token is also cached in memory (`token`), because the dio interceptor
-// needs it synchronously on every request.
-
 import 'dart:async';
 import 'dart:convert';
 

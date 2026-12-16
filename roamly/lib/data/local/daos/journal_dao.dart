@@ -1,5 +1,3 @@
-// Database queries for journal entries.
-
 import 'package:drift/drift.dart';
 
 import '../../../domain/models/journal_entry.dart';

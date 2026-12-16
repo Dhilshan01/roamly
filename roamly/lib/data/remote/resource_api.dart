@@ -1,16 +1,3 @@
-// HTTP calls for ONE syncable resource (trips, stops, expenses, journal or
-// packing). The backend serves all five through the same generic router, so
-// one small class covers them; there is one instance per resource
-// (see resourceApiProvider).
-//
-//   create  POST   /trips                     (trips)
-//           POST   /trips/:tripId/<resource>  (children)
-//   update  PUT    /<resource>/:id            body: fields + version
-//   patch   PATCH  /<resource>/:id            body: some fields + version
-//   delete  DELETE /<resource>/:id?version=
-//
-// Every method returns the server's copy of the record (a JSON map).
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../sync/outbox.dart';

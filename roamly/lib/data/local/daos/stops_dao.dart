@@ -1,5 +1,3 @@
-// Database queries for itinerary stops.
-
 import 'package:drift/drift.dart';
 
 import '../../../domain/models/record_sync_status.dart';

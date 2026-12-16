@@ -1,7 +1,3 @@
-// The local SQLite database (drift). It is the SOURCE OF TRUTH for the UI:
-// screens read from it through watch() streams, so they work the same online
-// and offline. The sync engine keeps it in step with the server.
-
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

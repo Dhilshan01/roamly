@@ -1,5 +1,3 @@
-// Database queries for expenses.
-
 import 'package:drift/drift.dart';
 
 import '../../../domain/models/expense.dart';
